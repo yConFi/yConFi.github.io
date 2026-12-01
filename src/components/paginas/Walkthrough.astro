@@ -23,6 +23,8 @@ import {
 } from '../../i18n';
 import {
   comprobarSecciones,
+  SECCIONES,
+  SECCIONES_RETO,
   formatearFecha,
   nombreSerie,
   slugTecnica,
@@ -39,7 +41,7 @@ const { walkthrough, idioma } = Astro.props;
 const { data } = walkthrough;
 const t = textos(idioma);
 const { Content, headings } = await render(walkthrough);
-comprobarSecciones(walkthrough.id, headings);
+comprobarSecciones(walkthrough.id, headings, data.categoria ? SECCIONES_RETO : SECCIONES);
 
 const indice = headings.filter((h) => h.depth === 2);
 const numero = (i: number) => String(i + 1).padStart(2, '0');
@@ -112,7 +114,8 @@ const equivalentes = Object.fromEntries(
               <dd>{nombreSerie(data.serie)}</dd>
             </div>
           )}
-          <div><dt>{t.walkthroughs.fichaSistema}</dt><dd>{etiquetaSistema(data.so, idioma)}</dd></div>
+          {data.so && <div><dt>{t.walkthroughs.fichaSistema}</dt><dd>{etiquetaSistema(data.so, idioma)}</dd></div>}
+          {data.categoria && <div><dt>{t.walkthroughs.fichaCategoria}</dt><dd>CTF · {data.categoria}</dd></div>}
           <div>
             <dt>{t.walkthroughs.fichaFecha}</dt>
             <dd>

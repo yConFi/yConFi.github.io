@@ -192,6 +192,7 @@ export const en: Textos = {
     fichaPlataforma: 'Platform',
     fichaSerie: 'Series',
     fichaSistema: 'OS',
+    fichaCategoria: 'Category',
     fichaFecha: 'Date',
     indice: 'In this walkthrough',
     cadenaTitulo: 'This machine’s chain',

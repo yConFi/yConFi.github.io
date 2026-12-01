@@ -31,7 +31,8 @@ const t = textos(idioma);
 const slugsCanonicos = data.tecnicas.map(slugTecnica);
 const tecnicas = data.tecnicas.map((canonico) => tecnicaEnIdioma(canonico, idioma));
 const dificultad = etiquetaDificultad(data.dificultad, idioma);
-const sistema = etiquetaSistema(data.so, idioma);
+// Las máquinas muestran su sistema; los retos, su categoría (CTF · OSINT).
+const sistema = data.so ? etiquetaSistema(data.so, idioma) : `CTF · ${data.categoria}`;
 
 // Origen: de dónde sale la máquina. La serie, si la hay, se parte en nombre y tier
 // para que al cambiar de línea no empiece por el punto separador.
@@ -43,7 +44,7 @@ const origen = [data.plataforma, data.serie?.nombre, data.serie && `Tier ${data.
 const texto = [
   data.titulo,
   ...origen,
-  data.so,
+  data.so ?? '',
   sistema,
   data.dificultad,
   dificultad,

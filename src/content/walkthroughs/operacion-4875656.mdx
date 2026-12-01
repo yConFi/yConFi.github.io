@@ -1,0 +1,100 @@
+---
+titulo: "Operación «4875656»"
+plataforma: Máster
+dificultad: Media
+categoria: OSINT
+fecha: 2026-12-01
+tecnicas:
+  - OSINT
+  - Análisis de documentos PDF
+  - Wayback Machine
+resumen: "Reto OSINT de 100 puntos: identificar a todas las personas que firman un acuerdo interno publicado por error en PDF por una universidad española, pivotando por el formato de las flags y la estructura de esos documentos."
+borrador: false
+---
+
+Reto OSINT de 100 puntos de la plataforma de retos del Máster Evolve. Las flags no se publican y, como las
+respuestas son nombres de empleados públicos, en el texto solo aparecen sus cargos.
+
+<Ruta
+  titulo="Camino seguido en Operación 4875656, del enunciado a los firmantes"
+  pasos={[
+    { titulo: 'Formato de flag', detalle: 'Cuatro palabras por nombre' },
+    { titulo: 'Candidato', detalle: 'El gerente: da la universidad' },
+    { titulo: 'Web de Gestión del PAS', detalle: 'Cientos de PDF firmados' },
+    { titulo: 'Extracción de firmantes', detalle: '«Firmado Por» en un CSV' },
+    { titulo: 'Wayback Machine', detalle: 'Acuerdo de 2022 ya retirado' },
+    { titulo: 'Diligencia + acuerdo', detalle: 'Todas las personas firmantes', meta: true },
+  ]}
+/>
+
+## Enunciado
+
+Una universidad española publicó por descuido un PDF firmado con un acuerdo interno sobre la gestión de las
+ofertas de empleo para su personal. La pista es un código que termina en «c7661». Hay que identificar a
+todas las personas que firman: el acta de publicación y las firmas del acuerdo.
+
+Hay tres flags, cada una con el formato `FLAG{XXXX_XXXX_XXXX_XXXX}`.
+
+## Metodología
+
+### 1. Pivotar por el formato de las flags
+
+En lugar de empezar por las pistas numéricas («4875656» y «c7661»), empecé por el formato: cuatro grupos
+por flag, es decir, cuatro palabras por nombre (nombre y dos apellidos, o dos nombres y dos apellidos) y un
+nombre por flag.
+
+Busqué cargos de universidades españolas que firman este tipo de acuerdos. Un candidato cuyas longitudes
+encajaban exactamente con el formato, **el gerente** de una universidad andaluza, sirvió para dar con la
+universidad.
+
+### 2. Rastrear la web de Gestión del PAS
+
+La web de Gestión del PAS (personal de administración y servicios) de esa universidad publica cientos de
+PDF: acuerdos, convocatorias y bolsas de empleo. Para no abrirlos uno a uno, automaticé desde el navegador:
+
+- la extracción del texto de cada PDF y de sus firmantes (las líneas «Firmado Por»), volcado en un CSV;
+- el cálculo de hashes y tamaños de cada archivo, para contrastar las pistas numéricas.
+
+No llegué a resolver las pistas numéricas: no hizo falta, porque la estructura de los documentos bastaba
+para llegar a los firmantes.
+
+### 3. La estructura de estos documentos
+
+Todos los acuerdos firmados tienen la misma forma:
+
+1. **Página 1: la diligencia de publicación** (el «acta» del enunciado), firmada por **la directora de
+   área**.
+2. **Después, el acuerdo**, firmado por **el gerente** y por la representación del personal: **el
+   presidente del comité de empresa** o de la junta de personal, y los sindicatos.
+
+La clave es que la diligencia de publicación forma parte del documento firmado: quien la firma también
+cuenta como firmante.
+
+### 4. Recuperar el acuerdo retirado
+
+El acuerdo que buscaba, el de las bolsas de PAS funcionario de 2022, ya no estaba en la web. Lo recuperé con
+la **Wayback Machine**, buscando las capturas antiguas de la página de Gestión del PAS donde estaba
+enlazado.
+
+### Flags
+
+- `FLAG{XXXX_XXXX_XXXX_XXXX}`
+- `FLAG{XXXX_XXXX_XXXX_XXXX}`
+- `FLAG{XXXX_XXXX_XXXX_XXXX}`
+
+## Herramientas
+
+- **Búsqueda web avanzada**, para dar con el candidato y con la universidad.
+- **Scripts en el navegador**, para extraer el texto y las firmas de los PDF y calcular hashes y tamaños.
+- **pdftotext** y **pdftoppm** (de poppler-utils), para pasar los PDF a texto y a imagen.
+- **Wayback Machine**, para recuperar documentos ya retirados de la web.
+
+## Lecciones aprendidas
+
+- **Qué fallé:** leí los grupos `XXXX` de las flags como la longitud exacta de cada palabra, y solo
+  indicaban el número de palabras.
+- **Lo que enseña el reto:** no siempre hay que resolver todas las pistas: si se puede pivotar por la
+  estructura del documento, se llega antes. Y la diligencia de publicación también forma parte del
+  documento firmado.
+- **Qué haré la próxima vez:** antes de atascarme en una pista numérica, buscaré otra forma de llegar al
+  documento, y revisaré las versiones archivadas cuando algo ya no esté publicado.
