@@ -6,6 +6,7 @@ import {
   formatearFecha,
   nombreSerie,
   SECCIONES,
+  SECCIONES_RETO,
   slugTecnica,
   tecnicaEnIdioma,
   type Walkthrough,
@@ -37,6 +38,11 @@ describe('comprobarSecciones', () => {
   it('falla si el orden es distinto', () => {
     const desordenadas = [SECCIONES[1], SECCIONES[0], ...SECCIONES.slice(2)].map(h2);
     expect(() => comprobarSecciones('x', desordenadas)).toThrow(/Encontradas: +Enumeración → Reconocimiento/);
+  });
+
+  it('con SECCIONES_RETO exige la estructura de reto y rechaza la de máquina', () => {
+    expect(() => comprobarSecciones('reto', SECCIONES_RETO.map(h2), SECCIONES_RETO)).not.toThrow();
+    expect(() => comprobarSecciones('reto', SECCIONES.map(h2), SECCIONES_RETO)).toThrow(/Enunciado → Metodología/);
   });
 
   it('falla si hay un ## extra', () => {

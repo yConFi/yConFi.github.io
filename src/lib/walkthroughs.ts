@@ -65,7 +65,7 @@ export function tecnicaEnIdioma(canonico: string, idioma: Idioma): { nombre: str
   return { nombre, slug: slugTecnica(nombre) };
 }
 
-/** Secciones obligatorias (títulos de nivel 2), en este orden. */
+/** Secciones obligatorias de una máquina (títulos de nivel 2), en este orden. */
 export const SECCIONES = [
   'Reconocimiento',
   'Enumeración',
@@ -74,16 +74,26 @@ export const SECCIONES = [
   'Lecciones aprendidas',
 ] as const;
 
-/** Lanza un error si los `##` del walkthrough no son exactamente las secciones fijas en orden. */
-export function comprobarSecciones(id: string, headings: { depth: number; text: string }[]): void {
+/** Secciones obligatorias de un reto tipo CTF (walkthrough con `categoria`), en este orden. */
+export const SECCIONES_RETO = ['Enunciado', 'Metodología', 'Herramientas', 'Lecciones aprendidas'] as const;
+
+/**
+ * Lanza un error si los `##` del walkthrough no son exactamente las secciones fijas en orden.
+ * Por defecto, las de una máquina; para un reto, pasa SECCIONES_RETO.
+ */
+export function comprobarSecciones(
+  id: string,
+  headings: { depth: number; text: string }[],
+  esperadas: readonly string[] = SECCIONES,
+): void {
   const encontradas = headings.filter((h) => h.depth === 2).map((h) => h.text.trim());
   const correcto =
-    encontradas.length === SECCIONES.length && encontradas.every((texto, i) => texto === SECCIONES[i]);
+    encontradas.length === esperadas.length && encontradas.every((texto, i) => texto === esperadas[i]);
   if (!correcto) {
     throw new Error(
       [
         `[walkthrough] Las secciones de "${id}" no siguen la estructura fija.`,
-        `  Esperadas (## en este orden): ${SECCIONES.join(' → ')}`,
+        `  Esperadas (## en este orden): ${esperadas.join(' → ')}`,
         `  Encontradas:                  ${encontradas.join(' → ') || '(ninguna)'}`,
         '  Usa ### para subapartados dentro de cada sección.',
       ].join('\n'),

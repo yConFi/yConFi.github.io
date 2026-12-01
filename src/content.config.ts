@@ -7,7 +7,7 @@ import { z } from 'astro/zod';
 
 // Las listas de valores están en src/data/valores.ts, para que los tests puedan
 // usarlas sin arrastrar `astro:content`.
-import { DIFICULTADES, ESTADOS_PROYECTO, PLATAFORMAS, SERIES, SISTEMAS } from './data/valores';
+import { CATEGORIAS_RETO, DIFICULTADES, ESTADOS_PROYECTO, PLATAFORMAS, SERIES, SISTEMAS } from './data/valores';
 
 /**
  * Campos opcionales comunes (handoff del Laboratorio). Ninguno es obligatorio:
@@ -37,11 +37,15 @@ const comunes = {
 
 const walkthroughs = defineCollection({
   loader: glob({ pattern: '**/*.mdx', base: './src/content/walkthroughs' }),
-  schema: z.object({
+  schema: z
+    .object({
     titulo: z.string().min(1),
     plataforma: z.enum(PLATAFORMAS),
     dificultad: z.enum(DIFICULTADES),
-    so: z.enum(SISTEMAS),
+    /** Sistema operativo de la máquina. Los retos (con `categoria`) no lo llevan. */
+    so: z.enum(SISTEMAS).optional(),
+    /** Solo en retos tipo CTF (OSINT…): cambia la estructura de secciones y sustituye al sistema. */
+    categoria: z.enum(CATEGORIAS_RETO).optional(),
     fecha: z.coerce.date(),
     tecnicas: z.array(z.string().min(1)).min(1),
     resumen: z.string().min(1),
@@ -55,7 +59,10 @@ const walkthroughs = defineCollection({
     /** true = no se publica (solo visible con `npm run dev`). */
     borrador: z.boolean(),
     ...comunes,
-  }),
+  })
+    .refine((d) => Boolean(d.so) !== Boolean(d.categoria), {
+      message: 'Un walkthrough lleva `so` (máquina) o `categoria` (reto), uno de los dos y no ambos.',
+    }),
 });
 
 const proyectos = defineCollection({

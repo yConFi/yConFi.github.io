@@ -205,6 +205,7 @@ export const es = {
     fichaPlataforma: 'Plataforma',
     fichaSerie: 'Serie',
     fichaSistema: 'Sistema',
+    fichaCategoria: 'Categoría',
     fichaFecha: 'Fecha',
     indice: 'En esta máquina',
     cadenaTitulo: 'La cadena de esta máquina',

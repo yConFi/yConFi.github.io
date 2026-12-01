@@ -12,4 +12,9 @@ export const DIFICULTADES = ['Muy fácil', 'Fácil', 'Media', 'Difícil', 'Insan
 export const SISTEMAS = ['Linux', 'Windows', 'FreeBSD', 'OpenBSD', 'Android', 'Otro'] as const;
 /** Series o rutas guiadas dentro de una plataforma (p. ej. Starting Point de HackTheBox). */
 export const SERIES = ['Starting Point'] as const;
+/**
+ * Categorías de los retos tipo CTF (no son máquinas: no tienen sistema operativo).
+ * Un walkthrough con `categoria` usa la estructura de secciones de reto.
+ */
+export const CATEGORIAS_RETO = ['OSINT'] as const;
 export const ESTADOS_PROYECTO = ['En producción', 'En desarrollo', 'Terminado', 'Archivado'] as const;

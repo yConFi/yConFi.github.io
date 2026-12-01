@@ -84,6 +84,10 @@ esa traducción, `npm run build` falla al generar las páginas en inglés.
 - Amazon S3
 - PostgreSQL
 - Reenvío de puertos
+- OSINT
+- Cifrado César
+- Análisis de documentos PDF
+- Wayback Machine
 
 ### Estructura
 
@@ -98,6 +102,12 @@ esa traducción, `npm run build` falla al generar las páginas en inglés.
 4. **Lecciones aprendidas**: tres puntos (qué fallé, lo que enseña la máquina, qué haré la próxima vez).
    Si Ricardo dice que no tuvo problemas, se escribe así. Después, avísale de qué frases has redactado tú
    para que las revise.
+
+### Retos tipo CTF (OSINT…)
+
+No son máquinas: en el frontmatter llevan `categoria: OSINT` en lugar de `so`, y sus secciones fijas son
+Enunciado, Metodología, Herramientas y Lecciones aprendidas (en ese orden). Las flags nunca se publican: se
+escriben con su formato y X (`FLAG{XXXXX}`).
 
 ### Comandos, salidas y tasks
 

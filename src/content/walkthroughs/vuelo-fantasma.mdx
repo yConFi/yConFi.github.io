@@ -1,0 +1,100 @@
+---
+titulo: "Operación «Vuelo fantasma»: el misterio de Madrid"
+plataforma: Máster
+dificultad: Media
+categoria: OSINT
+fecha: 2026-12-01
+tecnicas:
+  - OSINT
+  - Cifrado César
+  - Análisis de documentos PDF
+resumen: "Reto OSINT de 100 puntos: un nombre cifrado con César lleva a una persona pública y, de ahí, a reconstruir un vuelo privado de 2019 con registros públicos y una web que agrega esos vuelos."
+borrador: false
+---
+
+Reto OSINT de 100 puntos de la plataforma de retos del Máster Evolve. Las flags no se publican: aparecen
+como `FLAG{XXXXX}`.
+
+<Ruta
+  titulo="Camino seguido en Vuelo fantasma, del correo al vuelo"
+  pasos={[
+    { titulo: 'Pastebin', detalle: 'Pastes del usuario jcbelezaw' },
+    { titulo: '«consejo ctf»', detalle: '25 desplazamiento hacia la derecha' },
+    { titulo: 'Cifrado César', detalle: 'Se descifra desplazando +1' },
+    { titulo: 'Registros públicos', detalle: 'Vuelo del 25/05/2019' },
+    { titulo: 'Web agregadora', detalle: 'Cinco datos del vuelo', meta: true },
+  ]}
+/>
+
+## Enunciado
+
+Un correo anónimo pregunta «¿Sabes quién es IDeeqdx Dorsdhm?» y adjunta un `manifest.txt` con una sola
+línea: «Viajó el 25 de mayo de 2019. Sigue el vuelo».
+
+La pista dice que hay que buscar en el servicio clásico de 2002 para pegar textos (Pastebin), con el usuario
+`jcbelezaw`. Hay que identificar a la persona y reconstruir el vuelo: aeronave, hora de despegue, duración,
+ciudad de origen y ciudad de destino. Cada uno de esos cinco datos es una flag.
+
+## Metodología
+
+### 1. El paste con la clave
+
+En el perfil de Pastebin del usuario `jcbelezaw` hay un paste titulado «consejo ctf» con este texto:
+
+```text
+25 desplazamiento hacia la derecha
+```
+
+Es la clave de un **cifrado César**: cada letra se desplazó 25 posiciones hacia la derecha en el alfabeto.
+Como el alfabeto tiene 26 letras, desplazar +25 equivale a desplazar −1, así que para descifrar basta con
+mover cada letra **una posición hacia la derecha** (+1).
+
+### 2. Descifrar el nombre
+
+Aplicando +1 a «IDeeqdx Dorsdhm» sale **Jeffrey Epstein**.
+
+<Pista titulo="¿Por qué es tan fácil de romper un cifrado César?">
+  Solo hay 25 desplazamientos posibles. Aunque no tengas la clave, puedes probarlos todos y quedarte con el
+  que da un texto legible.
+</Pista>
+
+### 3. Encontrar el vuelo
+
+Con el nombre y la fecha (25 de mayo de 2019), la búsqueda va por las fuentes públicas sobre sus vuelos:
+
+- los **índices públicos de los archivos de Epstein** publicados por el comité de supervisión de la Cámara
+  de Representantes de EE. UU. (House Oversight), donde están escaneados los manifiestos de vuelo;
+- la web **jmail.world**, en su sección de vuelos, filtrando por el año 2019.
+
+Las dos fuentes coinciden en la aeronave (identificada por su matrícula), el aeropuerto de origen y el de
+destino. Del manifiesto escaneado salen además la hora local de salida, la de llegada y el tiempo de vuelo
+anotado a mano.
+
+### 4. La duración: ¿qué fuente usó el autor?
+
+Aquí está la trampa del reto. El tiempo de vuelo anotado en el manifiesto (el documento primario) **no** es
+el que acepta la plataforma. La duración válida es la que muestra la web agregadora, que difiere en unos
+minutos.
+
+### Flags
+
+- Aeronave: `FLAG{XXXXX}`
+- Hora de despegue: `FLAG{XXXXX}`
+- Duración: `FLAG{XXXXX}`
+- Ciudad de origen: `FLAG{XXXXX}`
+- Ciudad de destino: `FLAG{XXXXX}`
+
+## Herramientas
+
+- **Pastebin**: para encontrar los pastes públicos del usuario de la pista.
+- **Descifrado César** a mano o con cualquier decodificador: solo hay que desplazar +1.
+- **Búsqueda web** sobre los archivos públicos de House Oversight, para llegar al manifiesto escaneado.
+- **jmail.world** (sección de vuelos, filtro por año), una web que agrega los vuelos de esos registros.
+
+## Lecciones aprendidas
+
+- **Qué fallé:** di por buena la duración del documento primario, y la flag era la de la web agregadora.
+- **Lo que enseña el reto:** un desplazamiento de 25 a la derecha es lo mismo que uno de 1 a la izquierda,
+  y cuando dos fuentes dan datos distintos la respuesta depende de cuál usó el autor del reto.
+- **Qué haré la próxima vez:** si un dato no entra, buscaré las otras fuentes públicas del mismo hecho y
+  pensaré cuál es la más probable para quien preparó el reto.

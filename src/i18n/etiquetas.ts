@@ -68,6 +68,10 @@ const CATEGORIAS_EN: Traduccion = {
  */
 const TECNICAS_EN: Traduccion = {
   'Acceso anónimo': 'Anonymous access',
+  'Análisis de documentos PDF': 'PDF document analysis',
+  'Cifrado César': 'Caesar cipher',
+  OSINT: 'OSINT',
+  'Wayback Machine': 'Wayback Machine',
   'Amazon S3': 'Amazon S3',
   'Enumeración de subdominios': 'Subdomain enumeration',
   'Acceso sin contraseña': 'Passwordless access',
