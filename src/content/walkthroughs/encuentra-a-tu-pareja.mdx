@@ -1,0 +1,70 @@
+---
+titulo: "Encuentra a tu pareja"
+plataforma: Máster
+dificultad: Fácil
+categoria: OSINT
+fecha: 2026-12-01
+tecnicas:
+  - OSINT
+  - Wayback Machine
+resumen: "Reto OSINT de 50 puntos: averiguar quién está detrás de una web de citas brasileña y cuándo apareció, con el registro de dominios de Brasil (registro.br) y la Wayback Machine."
+borrador: false
+---
+
+Reto OSINT de 50 puntos de la plataforma de retos del Máster Evolve. Las flags no se publican: aparecen
+con su formato y X.
+
+<Ruta
+  titulo="Camino seguido en Encuentra a tu pareja"
+  pasos={[
+    { titulo: 'La imagen', detalle: 'amorespossiveis.com.br' },
+    { titulo: 'La web', detalle: 'Visita al sitio' },
+    { titulo: 'registro.br', detalle: 'nic-hdl-br y nombre del titular' },
+    { titulo: 'Wayback Machine', detalle: 'Primera aparición de la web', meta: true },
+  ]}
+/>
+
+## Enunciado
+
+Una web de citas vuelve a circular por foros y redes sociales, prometiendo contactos rápidos y perfiles
+«reales». Nadie sabe con certeza quién creó la plataforma: solo queda la web y el rastro digital que ha
+dejado. El reto adjunta una imagen con el dominio `amorespossiveis.com.br`.
+
+Hay que localizar tres datos, cada uno con su formato de flag:
+
+- el nic-hdl-br de la web: `FLAG{XXXXX}`;
+- el nombre del creador de la web: `FLAG{XXXXXXX_XXXXXXX_XXXXX}`;
+- el día, el mes y el año en que la web apareció por primera vez en internet: `FLAG{XX/XX/XXXX}`.
+
+## Metodología
+
+### 1. La web de la imagen
+
+La imagen del reto muestra el dominio. Lo primero fue visitar el sitio para ver qué había.
+
+### 2. El registro del dominio en registro.br
+
+El dominio termina en `.com.br`, así que su registro lo lleva **registro.br**, el registro de dominios de
+Brasil. Su consulta pública de dominios da los datos del titular: el **nic-hdl-br**, el identificador que
+registro.br asigna a cada contacto, y el nombre de la persona.
+
+De ahí salieron el nic-hdl-br (`FLAG{XXXXX}`) y el nombre del creador (`FLAG{XXXXXXX_XXXXXXX_XXXXX}`).
+
+### 3. La fecha en la Wayback Machine
+
+Para saber cuándo apareció la web, busqué el dominio en la **Wayback Machine**. La fecha de la primera
+captura dio la última flag: `FLAG{XX/XX/XXXX}`.
+
+## Herramientas
+
+- **Navegador**, para visitar la web de la imagen.
+- **registro.br**, la consulta pública de dominios `.br` (el equivalente brasileño de un WHOIS).
+- **Wayback Machine**, para ver la primera captura de la web.
+
+## Lecciones aprendidas
+
+- **Qué fallé:** nada; lo resolví a la primera.
+- **Lo que enseña el reto:** cada dominio de país tiene su propio registro, y sus datos públicos pueden
+  identificar al titular. La Wayback Machine da una fecha aproximada de cuándo apareció una web.
+- **Qué haré la próxima vez:** ante un dominio desconocido, empezaré por el registro de su extensión y por
+  sus capturas archivadas.
