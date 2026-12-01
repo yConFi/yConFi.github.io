@@ -1,0 +1,62 @@
+---
+titulo: "No sé, Rick, me parece falso"
+plataforma: Máster
+dificultad: Fácil
+categoria: OSINT
+fecha: 2026-12-01
+tecnicas:
+  - OSINT
+resumen: "Reto OSINT de 50 puntos: tras un accidente en Gelida (Barcelona), una imagen falsa se hace viral y hay que encontrar al autor de la foto original."
+borrador: false
+---
+
+Reto OSINT de 50 puntos de la plataforma de retos del Máster Evolve. La flag no se publica: aparece como
+`FLAG{XXXX_XXXXX_XXXXX}`.
+
+<Ruta
+  titulo="Camino seguido en No sé, Rick, me parece falso"
+  pasos={[
+    { titulo: 'Fecha y lugar', detalle: '21/01/2026, Gelida' },
+    { titulo: 'Búsqueda web', detalle: 'Noticias sobre las fotos' },
+    { titulo: 'Artículo de RTVE', detalle: 'Las imágenes del accidente' },
+    { titulo: 'Pie de foto', detalle: 'El autor de la original', meta: true },
+  ]}
+/>
+
+## Enunciado
+
+Tras un grave accidente ocurrido el 21 de enero de 2026 en Gelida, cerca de Barcelona, empezaron a circular
+por las redes sociales varias imágenes, muchas de ellas manipuladas o totalmente falsas. Una se hizo viral
+rápidamente, pero era una noticia falsa.
+
+La misión es descubrir solo el nombre del verdadero autor de la foto original. El formato de la flag es
+`FLAG{XXXX_XXXXX_XXXXX}`: tres palabras, es decir, nombre y dos apellidos.
+
+## Metodología
+
+### 1. Buscar la cobertura del accidente
+
+Con la fecha y el lugar del enunciado, busqué en internet noticias sobre las fotos del accidente. Los medios
+que desmienten bulos suelen publicar también la imagen real, con su autor.
+
+### 2. El artículo de RTVE
+
+Entre los resultados había un artículo de RTVE del mismo 21 de enero de 2026 sobre las fotos del accidente.
+Ahí aparece la foto original con el nombre de su autor.
+
+### 3. Comprobar la flag
+
+Probé con el nombre que acompaña a la foto y era el correcto: `FLAG{XXXX_XXXXX_XXXXX}`.
+
+## Herramientas
+
+- **Búsqueda web**, con la fecha y el lugar del accidente.
+- **Prensa** que verifica imágenes virales (en este caso, RTVE), que suele acreditar la foto original.
+
+## Lecciones aprendidas
+
+- **Qué fallé:** nada; lo resolví a la primera.
+- **Lo que enseña el reto:** para desmentir una imagen viral hay que llegar a la original, y la prensa suele
+  acreditar a su autor junto a la foto.
+- **Qué haré la próxima vez:** empezaré buscando la noticia con la fecha y el lugar exactos, y miraré los
+  pies de foto.
