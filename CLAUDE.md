@@ -88,6 +88,7 @@ esa traducción, `npm run build` falla al generar las páginas en inglés.
 - Cifrado César
 - Análisis de documentos PDF
 - Wayback Machine
+- Contraseñas débiles
 
 ### Estructura
 
