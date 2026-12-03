@@ -40,7 +40,8 @@ export const PERFILES: readonly PerfilPlataforma[] = [
 /**
  * Página de contacto para reclutadores (/contacto/).
  *
- * MAQUETA: todo lo que hay aquí es un marcador de ejemplo, no un dato de Ricardo.
+ * MAQUETA: el correo es el real (confirmado por Ricardo); el CV y la disponibilidad
+ * (en src/i18n/textos/) siguen siendo marcadores de ejemplo.
  * Mientras `maqueta` sea true la página muestra un aviso bien visible.
  *
  * El correo se guarda partido en usuario y dominio y solo se junta en el
@@ -49,7 +50,7 @@ export const PERFILES: readonly PerfilPlataforma[] = [
  */
 export const CONTACTO = {
   maqueta: true,
-  correo: { usuario: 'contacto', dominio: 'ejemplo.com' },
+  correo: { usuario: 'rickybejarano', dominio: 'hotmail.com' },
   /** Ruta del PDF dentro de public/ (p. ej. '/cv/ricardo-hidalgo-cv.pdf'). Vacío = sin CV todavía. */
   cv: '',
 } as const;

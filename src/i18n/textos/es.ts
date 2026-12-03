@@ -280,7 +280,7 @@ export const es = {
     intro:
       'Si buscas a alguien para un puesto de ciberseguridad, aquí tienes en un minuto cómo escribirme, mi CV y qué busco.',
     maquetaHtml:
-      '<strong>Maqueta.</strong> Los datos entre corchetes y el correo son de ejemplo: todavía no son los reales.',
+      '<strong>Maqueta.</strong> Los datos entre corchetes son de ejemplo y el CV está por subir.',
     correo: 'Correo',
     correoTexto: 'La forma más rápida de hablar conmigo.',
     mostrarCorreo: 'Mostrar correo',

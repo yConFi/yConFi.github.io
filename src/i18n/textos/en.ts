@@ -266,7 +266,7 @@ export const en: Textos = {
     intro:
       "If you're hiring for a cybersecurity role, here's everything you need in one minute: how to reach me, my CV and what I'm looking for.",
     maquetaHtml:
-      '<strong>Mock-up.</strong> The bracketed details and the email address are placeholders, not the real ones yet.',
+      '<strong>Mock-up.</strong> The bracketed details are placeholders and the CV is not uploaded yet.',
     correo: 'Email',
     correoTexto: 'The quickest way to get in touch.',
     mostrarCorreo: 'Show email',
