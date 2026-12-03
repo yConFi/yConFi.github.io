@@ -149,6 +149,18 @@ describe('consultas de aceptación', () => {
     expect(buscar(ES, 'nmap', { tipo: 'option' }).every((r) => r.registro.kind === 'option')).toBe(true);
   });
 
+  it('buscar una herramienta enseña la herramienta y las máquinas que la usan, no solo opciones', () => {
+    for (const q of ['nmap', 'gobuster']) {
+      const resultados = buscar(ES, q);
+      expect(resultados.filter((r) => r.registro.kind === 'option').length).toBeLessThanOrEqual(5);
+      expect(resultados.some((r) => r.registro.id === `tool:${q}`)).toBe(true);
+      expect(resultados.some((r) => r.registro.kind === 'walkthrough')).toBe(true);
+    }
+    // Si la consulta nombra una opción, o se filtra por opciones, no se limitan.
+    expect(buscar(ES, 'nmap -sC')[0]!.registro.id).toBe('option:nmap:-sC');
+    expect(buscar(ES, 'nmap', { tipo: 'option' }).length).toBe(20);
+  });
+
   it('una consulta vacía o sin coincidencias no devuelve nada', () => {
     expect(buscar(ES, '   ')).toEqual([]);
     expect(buscar(ES, 'zzzzqqq')).toEqual([]);

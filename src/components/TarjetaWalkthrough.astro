@@ -14,6 +14,8 @@ import {
   tecnicaEnIdioma,
   type Walkthrough,
 } from '../lib/walkthroughs';
+import { HERRAMIENTAS } from '../data/comandos';
+import { herramientasDeMdx } from '../lib/busqueda/crear-indice';
 
 interface Props {
   walkthrough: Walkthrough;
@@ -39,6 +41,8 @@ const sistema = data.so ? etiquetaSistema(data.so, idioma) : `CTF · ${data.cate
 const origen = [data.plataforma, data.serie?.nombre, data.serie && `Tier ${data.serie.tier}`].filter(
   (p): p is string => Boolean(p),
 );
+// Herramientas de sus comandos (<Cmd>), para que buscar "nmap" o "gobuster" la encuentre.
+const herramientas = herramientasDeMdx(w.body ?? '', new Set(HERRAMIENTAS.map((h) => h.nombre)));
 // Texto sobre el que busca el buscador del índice. Lleva las palabras en los dos
 // idiomas, para que "port scanning" encuentre la máquina igual que "escaneo de puertos".
 const texto = [
@@ -51,6 +55,7 @@ const texto = [
   data.resumen,
   ...data.tecnicas,
   ...tecnicas.map((x) => x.nombre),
+  ...herramientas,
 ].join(' ');
 ---
 

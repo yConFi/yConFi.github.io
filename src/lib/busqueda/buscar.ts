@@ -10,6 +10,9 @@
 //      por palabra que es una técnica/herramienta
 //        relacionada (WinRM, nmap…) .................... 3
 //      por palabra en el resumen o los tokens .......... 1
+//    Si la consulta no lleva ninguna opción (`-sC`, `--script`…), salen como
+//    mucho 5 opciones: si no, "nmap" o "gobuster" llenarían los 20 huecos con
+//    opciones y no se verían la herramienta ni las máquinas que la usan.
 // 3. Empates: primero el tipo más útil para consultar (opción, operador,
 //    herramienta, técnica, walkthrough, proyecto) y después el título.
 // 4. Como mucho 20 resultados.
@@ -26,6 +29,9 @@ export const PESOS = {
 } as const;
 
 export const MAXIMO_RESULTADOS = 20;
+
+/** Opciones que se enseñan como mucho cuando la consulta no nombra ninguna. */
+export const MAXIMO_OPCIONES_SIN_OPCION = 5;
 
 export interface Resultado {
   registro: RegistroBusqueda;
@@ -120,13 +126,22 @@ export function buscar(registros: readonly RegistroBusqueda[], consulta: string,
     const puntos = puntuar(registro, consulta);
     if (puntos !== null) resultados.push({ registro, puntos });
   }
+  resultados.sort(
+    (a, b) =>
+      b.puntos - a.puntos ||
+      ORDEN_TIPOS.indexOf(a.registro.kind) - ORDEN_TIPOS.indexOf(b.registro.kind) ||
+      a.registro.title.localeCompare(b.registro.title, a.registro.lang),
+  );
+
+  // Filtrando solo por opciones, o si la consulta lleva una, no se limita nada.
+  const limitarOpciones = tipo !== 'option' && !palabrasConsulta(consulta).some(esOpcion);
+  let opcionesVistas = 0;
   return resultados
-    .sort(
-      (a, b) =>
-        b.puntos - a.puntos ||
-        ORDEN_TIPOS.indexOf(a.registro.kind) - ORDEN_TIPOS.indexOf(b.registro.kind) ||
-        a.registro.title.localeCompare(b.registro.title, a.registro.lang),
-    )
+    .filter((r) => {
+      if (!limitarOpciones || r.registro.kind !== 'option') return true;
+      opcionesVistas++;
+      return opcionesVistas <= MAXIMO_OPCIONES_SIN_OPCION;
+    })
     .slice(0, max);
 }
 
