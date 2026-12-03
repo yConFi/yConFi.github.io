@@ -68,6 +68,14 @@ export function comandosDeMdx(body: string): string[] {
   return comandos.filter(Boolean);
 }
 
+/**
+ * Herramientas del diccionario que salen en los <Cmd> de un MDX, sin repetir:
+ * `nmap -sV …` y `gobuster dir …` → nmap, gobuster.
+ */
+export function herramientasDeMdx(body: string, herramientas: ReadonlySet<string>): string[] {
+  return [...new Set(comandosDeMdx(body).flatMap((c) => piezasDeComando(c, herramientas).herramientas))];
+}
+
 /** Herramientas y opciones de un comando: `nmap -p- 10.0.0.1` → nmap, -p-. */
 function piezasDeComando(comando: string, herramientas: ReadonlySet<string>): { herramientas: string[]; opciones: string[] } {
   const resultado = { herramientas: [] as string[], opciones: [] as string[] };
