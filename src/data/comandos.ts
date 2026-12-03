@@ -1728,6 +1728,32 @@ const python3: Herramienta = {
 };
 
 // ============================================================
+// ip (iproute2) — https://man7.org/linux/man-pages/man8/ip.8.html
+// ============================================================
+const ip: Herramienta = {
+  nombre: 'ip',
+  descripcion: {
+    es: 'Muestra y manipula el enrutado, los dispositivos de red, las interfaces y los túneles. Se usa con un objeto y una acción: "ip address" (o "ip a") muestra las direcciones de las interfaces, "ip route" las rutas, "ip link" los dispositivos.',
+    en: 'Shows and manipulates routing, network devices, interfaces and tunnels. It takes an object and an action: "ip address" (or "ip a") shows the addresses of the interfaces, "ip route" the routes, "ip link" the devices.',
+  },
+  categoria: 'Conexiones',
+  docs: 'https://man7.org/linux/man-pages/man8/ip.8.html',
+  estilo: 'posix',
+  combinables: false,
+  argumentos: {
+    es: 'El objeto sobre el que se actúa y, opcionalmente, la acción: p. ej. "address" (abreviable "a") para las direcciones, "link" para los dispositivos, "route" para las rutas. Sin acción, la mayoría de objetos muestran su lista.',
+    en: 'The object to act on and, optionally, the action: e.g. "address" (short "a") for the addresses, "link" for the devices, "route" for the routes. With no action, most objects show their list.',
+  },
+  opciones: [
+    { nombres: ['-4'], descripcion: { es: 'Trabaja solo con direcciones IPv4.', en: 'Works with IPv4 addresses only.' } },
+    { nombres: ['-6'], descripcion: { es: 'Trabaja solo con direcciones IPv6.', en: 'Works with IPv6 addresses only.' } },
+    { nombres: ['-br', '-brief'], descripcion: { es: 'Salida resumida en una línea por interfaz.', en: 'Brief output, one line per interface.' } },
+    { nombres: ['-c', '-color'], descripcion: { es: 'Colorea la salida.', en: 'Colorizes the output.' } },
+    { nombres: ['-s', '-stats'], descripcion: { es: 'Muestra estadísticas (repetida, más detalle).', en: 'Shows statistics (repeated, more detail).' } },
+  ],
+};
+
+// ============================================================
 // ping (iputils) — https://man7.org/linux/man-pages/man8/ping.8.html
 // ============================================================
 const ping: Herramienta = {
@@ -2517,6 +2543,7 @@ export const HERRAMIENTAS: Herramienta[] = [
   dirb,
   curl,
   nc,
+  ip,
   ping,
   telnet,
   xfreerdp,
