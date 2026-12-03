@@ -1,7 +1,7 @@
 ---
 // Pie: principios de publicación responsable, secciones que no están en el menú
 // principal (Técnicas, Logros) y los dos perfiles confirmados (GitHub, LinkedIn).
-// Nada de correo, ubicación ni disponibilidad: no son datos confirmados.
+// El correo, el CV y la disponibilidad están en la página de contacto.
 import { ENLACES, SITE } from '../data/site';
 import { ruta, textos, type Idioma } from '../i18n';
 
@@ -40,6 +40,7 @@ const anio = new Date().getFullYear();
       <ul>
         <li><a href={ENLACES.github} rel="me noopener">GitHub</a></li>
         <li><a href={ENLACES.linkedin} rel="me noopener">LinkedIn</a></li>
+        <li><a href={ruta('contacto', idioma)}>{t.nav.contacto}</a></li>
       </ul>
     </section>
 

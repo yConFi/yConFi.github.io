@@ -36,3 +36,20 @@ export const PERFILES: readonly PerfilPlataforma[] = [
   // TODO: añadir `rango` cuando Ricardo lo indique, p. ej. { nombre: '…', actualizado: 'AAAA-MM-DD' }.
   { nombre: 'HackTheBox', url: 'https://profile.hackthebox.com/profile/019ddedf-fe2d-70cf-93a9-c866d6fdb45c' },
 ];
+
+/**
+ * Página de contacto para reclutadores (/contacto/).
+ *
+ * MAQUETA: todo lo que hay aquí es un marcador de ejemplo, no un dato de Ricardo.
+ * Mientras `maqueta` sea true la página muestra un aviso bien visible.
+ *
+ * El correo se guarda partido en usuario y dominio y solo se junta en el
+ * navegador al pulsar «Mostrar correo»: así no aparece entero en el HTML, que es
+ * lo que leen los robots que recogen direcciones para spam.
+ */
+export const CONTACTO = {
+  maqueta: true,
+  correo: { usuario: 'contacto', dominio: 'ejemplo.com' },
+  /** Ruta del PDF dentro de public/ (p. ej. '/cv/ricardo-hidalgo-cv.pdf'). Vacío = sin CV todavía. */
+  cv: '',
+} as const;

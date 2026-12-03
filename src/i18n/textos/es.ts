@@ -19,6 +19,7 @@ export const es = {
     proyectos: 'Proyectos',
     logros: 'Logros',
     diccionario: 'Diccionario',
+    contacto: 'Contacto',
   },
 
   general: {
@@ -272,6 +273,43 @@ export const es = {
   },
 
   // Pie de página: principios de publicación y secciones que no están en el menú.
+  contacto: {
+    titulo: 'Contacto',
+    descripcion: 'Cómo contactar con Ricardo Hidalgo: correo, CV, disponibilidad y formación.',
+    eyebrow: 'Para reclutadores',
+    intro:
+      'Si buscas a alguien para un puesto de ciberseguridad, aquí tienes en un minuto cómo escribirme, mi CV y qué busco.',
+    maquetaHtml:
+      '<strong>Maqueta.</strong> Los datos entre corchetes y el correo son de ejemplo: todavía no son los reales.',
+    correo: 'Correo',
+    correoTexto: 'La forma más rápida de hablar conmigo.',
+    mostrarCorreo: 'Mostrar correo',
+    copiar: 'Copiar',
+    copiado: 'Copiado',
+    correoSinJs: 'Escríbelo así:',
+    arroba: 'arroba',
+    punto: 'punto',
+    cv: 'Currículum',
+    cvTexto: 'Formación, proyectos y experiencia en una página.',
+    descargarCv: 'Descargar CV (PDF)',
+    cvPendiente: 'CV pendiente de subir',
+    perfiles: 'Perfiles',
+    perfilesTexto: 'Lo que hago, a la vista.',
+    disponibilidad: 'Disponibilidad',
+    busco: 'Busco',
+    buscoValor: '[Tipo de puesto: prácticas, junior…]',
+    modalidad: 'Modalidad',
+    modalidadValor: '[Presencial / híbrido / remoto]',
+    zona: 'Zona',
+    zonaValor: '[Ciudad o provincia]',
+    incorporacion: 'Incorporación',
+    incorporacionValor: '[Desde cuándo]',
+    formacion: 'Formación en curso',
+    evidencia: 'Lo que demuestra la web',
+    verWalkthroughs: 'Walkthroughs',
+    verProyectos: 'Proyectos',
+  },
+
   pie: {
     principiosTitulo: 'Publicación responsable',
     principio1: 'Solo máquinas retiradas y prácticas permitidas.',

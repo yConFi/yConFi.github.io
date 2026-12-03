@@ -1,8 +1,8 @@
 ---
 // Cabecera fija de una fila (64 px).
 //
-// - Desde 1088 px: marca, navegación, búsqueda, contador, idioma y tema.
-// - Por debajo: marca, búsqueda y botón de menú. El panel del menú contiene la
+// - Desde 1088 px: marca, navegación, búsqueda, contacto, contador, idioma y tema.
+// - Por debajo: marca, búsqueda, contacto y botón de menú. El panel del menú contiene la
 //   navegación y después las utilidades, en el mismo orden que el DOM.
 // - Sin JavaScript no hay botón de menú: la navegación se ve entera debajo de
 //   la marca (la cabecera crece, pero todo sigue accesible).
@@ -40,6 +40,19 @@ const ruta = Astro.url.pathname;
       </svg>
       <span class="lanzador-texto">{t.busqueda.lanzador}</span>
       <kbd class="lanzador-atajo" aria-hidden="true">{t.busqueda.atajo}</kbd>
+    </a>
+
+    <!-- Contacto siempre a la vista, también en móvil: es lo que busca un reclutador. -->
+    <a
+      class="contacto"
+      href={rutaDe('contacto', idioma)}
+      aria-current={ruta === rutaDe('contacto', idioma) ? 'page' : undefined}
+    >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+        <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+        <path d="m3 7 9 6 9-6"></path>
+      </svg>
+      <span class="contacto-texto">{t.nav.contacto}</span>
     </a>
 
     <button type="button" class="menu-boton" aria-expanded="false" aria-controls="menu-principal" data-menu-boton>
@@ -135,6 +148,34 @@ const ruta = Astro.url.pathname;
     font-size: 0.85rem;
     text-decoration: none;
     cursor: pointer;
+  }
+
+  /* Contacto: el único botón con acento de la barra. */
+  .contacto {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    height: 2.75rem;
+    padding: 0 0.85rem;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius-m);
+    background: var(--accent);
+    color: var(--accent-contrast);
+    font-weight: 650;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .contacto:hover,
+  .contacto[aria-current='page'] {
+    border-color: var(--accent-ink);
+    background: var(--accent-ink);
+  }
+
+  .contacto svg {
+    width: 1.1rem;
+    height: 1.1rem;
+    flex-shrink: 0;
   }
 
   .lanzador:hover,
@@ -295,23 +336,59 @@ const ruta = Astro.url.pathname;
       margin-inline: auto;
     }
 
+    nav ul {
+      flex-wrap: nowrap;
+    }
+
+    nav a {
+      padding: 0 0.6rem;
+      white-space: nowrap;
+    }
+
     .lanzador {
       order: 2;
     }
 
-    .controles {
+    .contacto {
       order: 3;
+    }
+
+    .controles {
+      order: 4;
       flex-wrap: nowrap;
     }
 
+  }
+
+  /* Entre 1088 y 1280 px no cabe todo en una fila: la búsqueda y Contacto se quedan
+     en solo icono (Contacto conserva su nombre accesible). */
+  @media (min-width: 68rem) and (max-width: 79.999rem) {
+    .contacto {
+      width: 2.75rem;
+      justify-content: center;
+      padding: 0;
+    }
+
+    .contacto-texto {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+  }
+
+  @media (min-width: 80rem) {
     .lanzador-texto {
       display: inline;
     }
   }
 
-  @media (min-width: 75rem) {
+  @media (min-width: 85rem) {
     .lanzador-atajo {
       display: inline-block;
+      white-space: nowrap;
     }
   }
 

@@ -19,6 +19,7 @@ export const RUTAS = {
   proyectos: { es: '/proyectos/', en: '/en/projects/' },
   logros: { es: '/logros/', en: '/en/achievements/' },
   diccionario: { es: '/diccionario/', en: '/en/dictionary/' },
+  contacto: { es: '/contacto/', en: '/en/contact/' },
 } as const satisfies Record<string, Record<Idioma, string>>;
 
 export type Seccion = keyof typeof RUTAS;

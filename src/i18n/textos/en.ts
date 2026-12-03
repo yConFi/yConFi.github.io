@@ -15,6 +15,7 @@ export const en: Textos = {
     proyectos: 'Projects',
     logros: 'Achievements',
     diccionario: 'Dictionary',
+    contacto: 'Contact',
   },
 
   general: {
@@ -256,6 +257,43 @@ export const en: Textos = {
     sinResultados: 'Nothing in the dictionary matches your search.',
     resultadoPlantilla: '{secciones} sections and {entradas} entries match.',
     resultadoUnaPlantilla: '{secciones} section and {entradas} entries match.',
+  },
+
+  contacto: {
+    titulo: 'Contact',
+    descripcion: 'How to reach Ricardo Hidalgo: email, CV, availability and education.',
+    eyebrow: 'For recruiters',
+    intro:
+      "If you're hiring for a cybersecurity role, here's everything you need in one minute: how to reach me, my CV and what I'm looking for.",
+    maquetaHtml:
+      '<strong>Mock-up.</strong> The bracketed details and the email address are placeholders, not the real ones yet.',
+    correo: 'Email',
+    correoTexto: 'The quickest way to get in touch.',
+    mostrarCorreo: 'Show email',
+    copiar: 'Copy',
+    copiado: 'Copied',
+    correoSinJs: 'Write it like this:',
+    arroba: 'at',
+    punto: 'dot',
+    cv: 'CV',
+    cvTexto: 'Education, projects and experience on one page.',
+    descargarCv: 'Download CV (PDF)',
+    cvPendiente: 'CV not uploaded yet',
+    perfiles: 'Profiles',
+    perfilesTexto: 'My work, in the open.',
+    disponibilidad: 'Availability',
+    busco: 'Looking for',
+    buscoValor: '[Kind of role: internship, junior…]',
+    modalidad: 'Work mode',
+    modalidadValor: '[On-site / hybrid / remote]',
+    zona: 'Location',
+    zonaValor: '[City or region]',
+    incorporacion: 'Start date',
+    incorporacionValor: '[From when]',
+    formacion: 'Current studies',
+    evidencia: 'What the site shows',
+    verWalkthroughs: 'Walkthroughs',
+    verProyectos: 'Projects',
   },
 
   pie: {
