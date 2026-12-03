@@ -83,6 +83,8 @@ const TECNICAS_EN: Traduccion = {
   'Fuerza bruta de directorios': 'Directory brute forcing',
   'Inyección de comandos': 'Command injection',
   'Inyección SQL': 'SQL injection',
+  Jenkins: 'Jenkins',
+  'Shell inversa': 'Reverse shell',
   'Reenvío de puertos': 'Port forwarding',
   LFI: 'Local File Inclusion (LFI)',
   RFI: 'Remote File Inclusion (RFI)',
