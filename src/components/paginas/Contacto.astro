@@ -2,8 +2,7 @@
 // Página de contacto pensada para reclutadores: correo (ofuscado), CV,
 // disponibilidad, formación y perfiles, todo en una pantalla.
 //
-// MAQUETA: el CV y la disponibilidad son marcadores (ver CONTACTO en
-// src/data/site.ts y `contacto` en src/i18n/textos/). La formación y los
+// MAQUETA: solo falta el CV (ver CONTACTO en src/data/site.ts). La formación y los
 // perfiles sí son datos que ya estaban publicados en la web.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { CONTACTO, ENLACES, PERFILES } from '../../data/site';
@@ -85,10 +84,10 @@ const htb = PERFILES.find((perfil) => perfil.nombre === 'HackTheBox');
     <section class="tarjeta" aria-labelledby="contacto-disponibilidad">
       <h2 id="contacto-disponibilidad">{c.disponibilidad}</h2>
       <dl class="datos">
-        <div><dt>{c.busco}</dt><dd class="marcador">{c.buscoValor}</dd></div>
-        <div><dt>{c.modalidad}</dt><dd class="marcador">{c.modalidadValor}</dd></div>
-        <div><dt>{c.zona}</dt><dd class="marcador">{c.zonaValor}</dd></div>
-        <div><dt>{c.incorporacion}</dt><dd class="marcador">{c.incorporacionValor}</dd></div>
+        <div><dt>{c.busco}</dt><dd>{c.buscoValor}</dd></div>
+        <div><dt>{c.modalidad}</dt><dd>{c.modalidadValor}</dd></div>
+        <div><dt>{c.zona}</dt><dd>{c.zonaValor}</dd></div>
+        <div><dt>{c.incorporacion}</dt><dd>{c.incorporacionValor}</dd></div>
       </dl>
     </section>
 
@@ -263,11 +262,6 @@ const htb = PERFILES.find((perfil) => perfil.nombre === 'HackTheBox');
   .datos dd {
     margin: 0;
     min-width: 0;
-  }
-
-  .marcador {
-    color: var(--muted);
-    font-style: italic;
   }
 
   .formacion {

@@ -40,8 +40,8 @@ export const PERFILES: readonly PerfilPlataforma[] = [
 /**
  * Página de contacto para reclutadores (/contacto/).
  *
- * MAQUETA: el correo es el real (confirmado por Ricardo); el CV y la disponibilidad
- * (en src/i18n/textos/) siguen siendo marcadores de ejemplo.
+ * MAQUETA: el correo y la disponibilidad son los reales (confirmados por Ricardo);
+ * solo falta el CV.
  * Mientras `maqueta` sea true la página muestra un aviso bien visible.
  *
  * El correo se guarda partido en usuario y dominio y solo se junta en el
