@@ -1,0 +1,224 @@
+---
+titulo: "Ignition"
+plataforma: HackTheBox
+dificultad: Muy fácil
+so: Linux
+fecha: 2026-12-03
+tecnicas:
+  - Escaneo de puertos
+  - Fuerza bruta de directorios
+  - Contraseñas débiles
+resumen: "Máquina Linux con una web en Magento sobre nginx que solo responde a su virtual host, ignition.htb: tras añadirlo a /etc/hosts, gobuster encuentra el panel /admin, que se abre con una de las contraseñas más comunes."
+serie:
+  nombre: Starting Point
+  tier: 1
+borrador: false
+---
+
+Máquina del Tier 1 de Starting Point. Las preguntas guiadas (tasks) de HackTheBox aparecen plegadas en la
+sección donde se responden: intenta contestarlas antes de abrirlas.
+
+<Ruta
+  titulo="Camino seguido en Ignition, de la conexión a la flag"
+  pasos={[
+    { titulo: 'nmap -sV -p 80', detalle: '80/tcp abierto: nginx 1.14.2' },
+    { titulo: 'curl -v', detalle: '302 que redirige a ignition.htb' },
+    { titulo: '/etc/hosts', detalle: 'Hace que ignition.htb apunte a la máquina' },
+    { titulo: 'gobuster dir', detalle: 'Encuentra /admin, el login de Magento' },
+    { titulo: 'admin / qwerty123', detalle: 'Contraseña común: la flag en el panel', meta: true },
+  ]}
+/>
+
+> La IP `10.129.1.27` es la que tenía la máquina en mi sesión; a ti te saldrá otra.
+
+## Reconocimiento
+
+Lo primero es comprobar que llega la conexión con la máquina:
+
+<Cmd c="ping 10.129.1.27" notas={{ "10.129.1.27": "IP de la máquina objetivo." }} />
+
+Lo detengo con `Ctrl+C` y muestra el resumen:
+
+```text
+64 bytes from 10.129.1.27: icmp_seq=1 ttl=63 time=7.80 ms
+64 bytes from 10.129.1.27: icmp_seq=2 ttl=63 time=7.71 ms
+...
+^C
+--- 10.129.1.27 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3005ms
+```
+
+La máquina responde a todo: 4 paquetes enviados y 4 recibidos.
+
+## Enumeración
+
+### El puerto 80
+
+La primera task pregunta directamente por el puerto 80, así que miro solo ese y pido la versión del
+servicio:
+
+<Cmd c="nmap -sV -p 80 10.129.1.27" notas={{ "80": "Puerto que se escanea.", "10.129.1.27": "IP de la máquina objetivo." }} />
+
+```text
+PORT   STATE SERVICE VERSION
+80/tcp open  http    nginx 1.14.2
+```
+
+El puerto 80 está abierto y detrás hay un servidor web **nginx 1.14.2**.
+
+<Pista titulo="Tarea 1 · ¿Qué versión del servicio se encuentra en el puerto 80?">
+  **nginx 1.14.2**.
+</Pista>
+
+### La redirección a ignition.htb
+
+Pido la página principal con `curl -v`, que muestra la petición y las cabeceras de la respuesta:
+
+<Cmd c="curl -v http://10.129.1.27" notas={{ "http://10.129.1.27": "URL de la web de la máquina objetivo, por IP." }} />
+
+De la respuesta, estas son las líneas que importan:
+
+```text
+> GET / HTTP/1.1
+> Host: 10.129.1.27
+...
+< HTTP/1.1 302 Found
+< Server: nginx/1.14.2
+< Location: http://ignition.htb/
+```
+
+El servidor no devuelve ninguna página: contesta con un **302 Found**, una redirección, y la cabecera
+`Location` dice adónde: `http://ignition.htb/`. Es decir, la web espera que se la pida por ese nombre (su
+*virtual host*) y no por la IP.
+
+<Pista titulo="Tarea 2 · ¿Qué código de estado HTTP de 3 dígitos se devuelve al visitar http://{IP de la máquina}/?">
+  **302**.
+</Pista>
+
+<Pista titulo="Tarea 3 · ¿Con qué nombre de virtual host espera la web que se acceda a ella?">
+  **ignition.htb**.
+</Pista>
+
+Si abro `http://ignition.htb/` en Firefox, el navegador no encuentra el sitio («Hmm. We're having trouble
+finding that site»): no hay ningún servidor DNS que sepa a qué IP corresponde `ignition.htb`.
+
+### Resolver el nombre con /etc/hosts
+
+La solución es añadir el nombre a mano al final de `/etc/hosts`, el fichero en el que Linux busca los
+nombres antes de preguntar al DNS:
+
+<Cmd
+  c={`echo "10.129.1.27 ignition.htb" | sudo tee -a /etc/hosts`}
+  notas={{
+    "10.129.1.27 ignition.htb": "Línea que se añade: la IP de la máquina y el nombre que apunta a ella.",
+    "/etc/hosts": "Fichero de resolución de nombres local. Solo root puede escribir en él.",
+  }}
+/>
+
+Se usa `sudo tee` porque la redirección `>>` la haría la shell del usuario, sin privilegios; así es `tee`,
+ejecutado como root, quien escribe en el fichero. Como también copia a la salida estándar, muestra la línea
+añadida:
+
+```text
+10.129.1.27 ignition.htb
+```
+
+Lo compruebo con `cat`, y la línea queda al final del fichero:
+
+<Cmd c="cat /etc/hosts" notas={{ "/etc/hosts": "Fichero de resolución de nombres local." }} />
+
+```text
+...
+10.129.1.27 ignition.htb
+```
+
+<Pista titulo="Tarea 4 · ¿Cuál es la ruta completa del fichero que guarda, en un equipo Linux, una lista local de pares de nombre de dominio y dirección IP?">
+  **/etc/hosts**.
+</Pista>
+
+Con el nombre ya resuelto, `http://ignition.htb/` responde y se puede enumerar.
+
+### Buscando el panel de administración
+
+Busco rutas ocultas en la web con gobuster y un diccionario de directorios en minúsculas:
+
+<Cmd
+  c="gobuster dir -u http://ignition.htb/ -w /usr/share/wordlists/dirbuster/directory-list-lowercase-2.3-medium.txt"
+  notas={{
+    "http://ignition.htb/": "URL de la web, ya con el nombre del virtual host.",
+    "/usr/share/wordlists/dirbuster/directory-list-lowercase-2.3-medium.txt": "Diccionario de directorios en minúsculas de DirBuster, incluido en Pwnbox.",
+  }}
+/>
+
+```text
+/contact              (Status: 200) [Size: 28673]
+/home                 (Status: 200) [Size: 25802]
+/media                (Status: 301) [Size: 185] [--> http://ignition.htb/media/]
+/0                    (Status: 200) [Size: 25803]
+/catalog              (Status: 302) [Size: 0] [--> http://ignition.htb/]
+/static               (Status: 301) [Size: 185] [--> http://ignition.htb/static/]
+/admin                (Status: 200) [Size: 7092]
+Progress: 651 / 207644 (0.31%)^C
+```
+
+Con apenas un 0,31 % del diccionario recorrido ya aparece **/admin** con un código 200, así que lo detengo
+con `Ctrl+C`. Al abrir `http://ignition.htb/admin` aparece el formulario de inicio de sesión del panel de
+administración de Magento («Welcome, please sign in»), con usuario y contraseña.
+
+<Pista titulo="Tarea 5 · Usa una herramienta para hacer fuerza bruta de directorios en el servidor web. ¿Cuál es la URL completa de la página de inicio de sesión de Magento?">
+  **http://ignition.htb/admin**.
+</Pista>
+
+## Acceso inicial
+
+La task 6 da la pista: mirar los requisitos de contraseña de Magento y buscar las contraseñas más usadas en
+2023. Así que pruebo a mano, con el usuario `admin`, contraseñas comunes que mezclan letras y números:
+
+```text
+admin123
+root123
+password1
+administrator1
+changeme1
+password123
+qwerty123
+administrator123
+changeme123
+```
+
+La que funciona es **qwerty123**: con `admin` / `qwerty123` entro en el panel de administración.
+
+<Pista titulo="Tarea 6 · Busca los requisitos de contraseña de Magento y las contraseñas más comunes de 2023. ¿Qué contraseña da acceso a la cuenta de administrador?">
+  **qwerty123**.
+</Pista>
+
+Nada más entrar se abre el *Dashboard*, y en el apartado **Advanced Reporting** aparece la flag
+(«Congratulations, your flag is: …»).
+
+La flag no se publica: la tienes que conseguir tú.
+
+<Pista titulo="Flag · Envía la flag que está en la web">
+  Está en el *Dashboard* del panel de administración de Magento, en el apartado **Advanced Reporting**, nada
+  más iniciar sesión.
+</Pista>
+
+## Escalada de privilegios
+
+No hace falta: la flag está en el propio panel de administración de la web, así que basta con iniciar sesión
+como `admin`. No se llega a obtener una shell en la máquina.
+
+## Lecciones aprendidas
+
+- **Qué fallé:** lancé gobuster contra `http://ignition.htb/` antes de añadir el nombre a `/etc/hosts`, y
+  fallaba una y otra vez con `lookup ignition.htb ... no such host`. Probé a cambiar de diccionario y a
+  apuntar a la IP (escribiendo mal `http:/` con una sola barra), pero el problema era la resolución del
+  nombre. La primera vez, además, lo lancé sin diccionario y gobuster avisa: `required flag(s) "wordlist"
+  not set`.
+- **Lo que enseña la máquina:** una web con virtual host no se deja ver por IP: hay que fijarse en la
+  redirección (`302` y la cabecera `Location`) y resolver ese nombre en `/etc/hosts`. Y un panel de
+  administración protegido con una contraseña de las más comunes es casi tan débil como uno sin contraseña.
+- **Qué haré la próxima vez:** leer el error antes de cambiar de herramienta o de diccionario (un `no such
+  host` es un problema de DNS, no de la wordlist) y, en cuanto vea una redirección a un nombre `.htb`,
+  añadirlo a `/etc/hosts` antes de seguir enumerando.
+
+{/* Redactado por Claude a partir de tus apuntes; revisa sobre todo las frases de "Lecciones aprendidas". */}

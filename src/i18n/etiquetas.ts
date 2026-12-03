@@ -77,6 +77,7 @@ const TECNICAS_EN: Traduccion = {
   'Acceso sin contraseña': 'Passwordless access',
   'Captura de hashes NTLM': 'NTLM hash capture',
   'Credenciales por defecto': 'Default credentials',
+  'Contraseñas débiles': 'Weak passwords',
   'Crackeo de hashes': 'Password cracking',
   'Escaneo de puertos': 'Port scanning',
   'Fuerza bruta de directorios': 'Directory brute forcing',
