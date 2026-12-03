@@ -19,6 +19,7 @@ export const es = {
     proyectos: 'Proyectos',
     logros: 'Logros',
     diccionario: 'Diccionario',
+    contacto: 'Contacto',
   },
 
   general: {
@@ -110,9 +111,9 @@ export const es = {
       'Lo que busco, sobre todo, es aprender. Y cuando se me dé la oportunidad, trabajar en ello para aprender aún más.',
     formacion: 'Formación',
     formacion1: 'ASIR · LinkiaFP',
-    formacion1Fecha: '→ sep 2027',
+    formacion1Fecha: '→ may 2027',
     formacion2: 'Máster en Ciberseguridad & IA · Evolve',
-    formacion2Fecha: '→ abr 2027',
+    formacion2Fecha: '→ may 2027',
     buscarTitulo: 'Busca una técnica, una herramienta o un comando',
     buscarBoton: 'Buscar',
     estadoAria: 'Estado del laboratorio',
@@ -272,6 +273,43 @@ export const es = {
   },
 
   // Pie de página: principios de publicación y secciones que no están en el menú.
+  contacto: {
+    titulo: 'Contacto',
+    descripcion: 'Cómo contactar con Ricardo Hidalgo: correo, CV, disponibilidad y formación.',
+    eyebrow: 'Para reclutadores',
+    intro:
+      'Si buscas a alguien para un puesto de ciberseguridad, aquí tienes en un minuto cómo escribirme, mi CV y qué busco.',
+    maquetaHtml:
+      '<strong>Maqueta.</strong> Falta subir el CV.',
+    correo: 'Correo',
+    correoTexto: 'La forma más rápida de hablar conmigo.',
+    mostrarCorreo: 'Mostrar correo',
+    copiar: 'Copiar',
+    copiado: 'Copiado',
+    correoSinJs: 'Escríbelo así:',
+    arroba: 'arroba',
+    punto: 'punto',
+    cv: 'Currículum',
+    cvTexto: 'Formación, proyectos y experiencia en una página.',
+    descargarCv: 'Descargar CV (PDF)',
+    cvPendiente: 'CV pendiente de subir',
+    perfiles: 'Perfiles',
+    perfilesTexto: 'Lo que hago, a la vista.',
+    disponibilidad: 'Disponibilidad',
+    busco: 'Busco',
+    buscoValor: 'Puesto junior',
+    modalidad: 'Modalidad',
+    modalidadValor: 'Presencial, híbrido o remoto',
+    zona: 'Zona',
+    zonaValor: 'Presencial, cerca de Sevilla. Puedo trasladarme según las condiciones.',
+    incorporacion: 'Incorporación',
+    incorporacionValor: '15 días de preaviso en mi empresa actual',
+    formacion: 'Formación en curso',
+    evidencia: 'Lo que demuestra la web',
+    verWalkthroughs: 'Walkthroughs',
+    verProyectos: 'Proyectos',
+  },
+
   pie: {
     principiosTitulo: 'Publicación responsable',
     principio1: 'Solo máquinas retiradas y prácticas permitidas.',

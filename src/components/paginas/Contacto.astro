@@ -1,0 +1,330 @@
+---
+// Página de contacto pensada para reclutadores: correo (ofuscado), CV,
+// disponibilidad, formación y perfiles, todo en una pantalla.
+//
+// Los datos están en CONTACTO (src/data/site.ts) y en `contacto` de src/i18n/textos/.
+// La formación y los perfiles son los que ya estaban publicados en la web.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CONTACTO, ENLACES, PERFILES } from '../../data/site';
+import { ruta, textos, type Idioma } from '../../i18n';
+
+interface Props {
+  idioma: Idioma;
+}
+
+const { idioma } = Astro.props;
+const t = textos(idioma);
+const c = t.contacto;
+const p = t.portada;
+const { usuario, dominio } = CONTACTO.correo;
+// Versión legible sin JavaScript: «contacto [arroba] ejemplo [punto] com».
+const correoSinJs = `${usuario} [${c.arroba}] ${dominio.split('.').join(` [${c.punto}] `)}`;
+const htb = PERFILES.find((perfil) => perfil.nombre === 'HackTheBox');
+---
+
+<BaseLayout idioma={idioma} titulo={c.titulo} descripcion={c.descripcion}>
+  <div class="cabecera-pagina">
+    <p class="eyebrow">{c.eyebrow}</p>
+    <h1>{c.titulo}</h1>
+    <p>{c.intro}</p>
+  </div>
+
+  {CONTACTO.maqueta && <p class="aviso-maqueta" role="note" set:html={c.maquetaHtml} />}
+
+  <div class="rejilla">
+    <section class="tarjeta destacada" aria-labelledby="contacto-correo">
+      <h2 id="contacto-correo">{c.correo}</h2>
+      <p class="sub">{c.correoTexto}</p>
+      <div class="correo" data-correo data-u={usuario} data-d={dominio}>
+        <p class="correo-sin-js mono" data-correo-sin-js>
+          {c.correoSinJs} <span>{correoSinJs}</span>
+        </p>
+        <button type="button" class="boton boton-principal" data-correo-mostrar hidden>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <rect x="3" y="5" width="18" height="14" rx="2"></rect>
+            <path d="m3 7 9 6 9-6"></path>
+          </svg>
+          {c.mostrarCorreo}
+        </button>
+        <div class="correo-visible" data-correo-visible hidden>
+          <a class="mono" data-correo-enlace href="#"></a>
+          <button type="button" class="boton" data-correo-copiar data-copiado={c.copiado}>{c.copiar}</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="tarjeta" aria-labelledby="contacto-cv">
+      <h2 id="contacto-cv">{c.cv}</h2>
+      <p class="sub">{c.cvTexto}</p>
+      {
+        CONTACTO.cv ? (
+          <a class="boton" href={CONTACTO.cv} download>
+            {c.descargarCv}
+          </a>
+        ) : (
+          <span class="boton boton-inactivo" aria-disabled="true">
+            {c.cvPendiente}
+          </span>
+        )
+      }
+    </section>
+
+    <section class="tarjeta" aria-labelledby="contacto-perfiles">
+      <h2 id="contacto-perfiles">{c.perfiles}</h2>
+      <p class="sub">{c.perfilesTexto}</p>
+      <ul class="perfiles">
+        <li><a href={ENLACES.linkedin} rel="me noopener">LinkedIn</a></li>
+        <li><a href={ENLACES.github} rel="me noopener">GitHub</a></li>
+        {htb && <li><a href={htb.url} rel="me noopener">HackTheBox</a></li>}
+      </ul>
+    </section>
+  </div>
+
+  <div class="rejilla dos">
+    <section class="tarjeta" aria-labelledby="contacto-disponibilidad">
+      <h2 id="contacto-disponibilidad">{c.disponibilidad}</h2>
+      <dl class="datos">
+        <div><dt>{c.busco}</dt><dd>{c.buscoValor}</dd></div>
+        <div><dt>{c.modalidad}</dt><dd>{c.modalidadValor}</dd></div>
+        <div><dt>{c.zona}</dt><dd>{c.zonaValor}</dd></div>
+        <div><dt>{c.incorporacion}</dt><dd>{c.incorporacionValor}</dd></div>
+      </dl>
+    </section>
+
+    <section class="tarjeta" aria-labelledby="contacto-formacion">
+      <h2 id="contacto-formacion">{c.formacion}</h2>
+      <ul class="formacion">
+        <li>{p.formacion2} <span class="fecha">{p.formacion2Fecha}</span></li>
+        <li>{p.formacion1} <span class="fecha">{p.formacion1Fecha}</span></li>
+      </ul>
+      <h3>{c.evidencia}</h3>
+      <p class="acciones">
+        <a class="boton" href={ruta('walkthroughs', idioma)}>{c.verWalkthroughs}</a>
+        <a class="boton" href={ruta('proyectos', idioma)}>{c.verProyectos}</a>
+      </p>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  .aviso-maqueta {
+    margin: 0 0 var(--space-6);
+    padding: 0.75rem 1rem;
+    border: 1px dashed var(--aviso-borde);
+    border-radius: var(--radius-m);
+    background: var(--aviso-bg);
+    color: var(--text);
+  }
+
+  .rejilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+    gap: var(--space-4);
+  }
+
+  .rejilla + .rejilla {
+    margin-top: var(--space-4);
+  }
+
+  .rejilla.dos {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  }
+
+  .tarjeta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    min-width: 0;
+    padding: var(--space-6);
+    border: 1px solid var(--line);
+    border-radius: var(--radius-l);
+    background: var(--surface);
+  }
+
+  .tarjeta.destacada {
+    border-color: var(--accent);
+    border-width: 2px;
+  }
+
+  .tarjeta h2 {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+
+  .tarjeta h3 {
+    margin: 0.5rem 0 0;
+    font-size: 1rem;
+  }
+
+  .sub {
+    margin: 0;
+    color: var(--muted);
+  }
+
+  .tarjeta > .boton,
+  .correo .boton {
+    align-self: flex-start;
+  }
+
+  /* .boton fija display, así que `hidden` necesita ayuda. */
+  .correo [hidden] {
+    display: none;
+  }
+
+  .boton svg {
+    width: 1.1rem;
+    height: 1.1rem;
+  }
+
+  .boton-inactivo {
+    border-style: dashed;
+    color: var(--muted);
+    cursor: not-allowed;
+  }
+
+  .correo-sin-js {
+    margin: 0;
+    font-size: 0.9rem;
+    overflow-wrap: anywhere;
+  }
+
+  .correo-sin-js span {
+    color: var(--text);
+  }
+
+  .correo-visible {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+  }
+
+  .correo-visible[hidden] {
+    display: none;
+  }
+
+  .correo-visible a {
+    font-size: 1.05rem;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+  }
+
+  .perfiles {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .perfiles a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: 0 0.9rem;
+    border: 1px solid var(--line-strong);
+    border-radius: var(--radius-m);
+    color: var(--text);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .perfiles a:hover {
+    border-color: var(--accent);
+  }
+
+  .datos {
+    margin: 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .datos div {
+    display: grid;
+    grid-template-columns: minmax(7.5rem, auto) 1fr;
+    gap: 0.75rem;
+    padding-bottom: 0.6rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .datos div:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+  }
+
+  .datos dt {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .datos dd {
+    margin: 0;
+    min-width: 0;
+  }
+
+  .formacion {
+    margin: 0;
+    padding-left: 1.1rem;
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  .fecha {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .acciones {
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  @media (max-width: 30rem) {
+    .datos div {
+      grid-template-columns: 1fr;
+      gap: 0.15rem;
+    }
+  }
+</style>
+
+<script>
+  // El correo se monta aquí, en el navegador: en el HTML solo están sus dos
+  // mitades por separado.
+  for (const caja of document.querySelectorAll<HTMLElement>('[data-correo]')) {
+    const mostrar = caja.querySelector<HTMLButtonElement>('[data-correo-mostrar]');
+    const sinJs = caja.querySelector<HTMLElement>('[data-correo-sin-js]');
+    const visible = caja.querySelector<HTMLElement>('[data-correo-visible]');
+    const enlace = caja.querySelector<HTMLAnchorElement>('[data-correo-enlace]');
+    const copiar = caja.querySelector<HTMLButtonElement>('[data-correo-copiar]');
+    if (!mostrar || !sinJs || !visible || !enlace || !copiar) continue;
+
+    sinJs.hidden = true;
+    mostrar.hidden = false;
+
+    mostrar.addEventListener('click', () => {
+      const correo = `${caja.dataset.u}@${caja.dataset.d}`;
+      enlace.href = `mailto:${correo}`;
+      enlace.textContent = correo;
+      mostrar.hidden = true;
+      visible.hidden = false;
+      enlace.focus();
+    });
+
+    const textoCopiar = copiar.textContent;
+    copiar.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(enlace.textContent ?? '');
+        copiar.textContent = copiar.dataset.copiado ?? textoCopiar;
+        setTimeout(() => (copiar.textContent = textoCopiar), 2000);
+      } catch {
+        // Sin portapapeles (http, permisos): el correo sigue a la vista para copiarlo a mano.
+      }
+    });
+  }
+</script>
