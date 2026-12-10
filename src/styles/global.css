@@ -66,7 +66,7 @@
 }
 
 /* =========================================================
-   Tokens de diseño · Laboratorio de evidencia.
+   Tokens de diseño · Circuito (marca yConFi: marino, acero y lima).
 
    Cada color se escribe una sola vez con light-dark(claro, oscuro);
    lo que decide cuál se usa es `color-scheme`:
@@ -79,40 +79,44 @@
    localStorage; BaseLayout lo aplica antes de pintar.
 
    Contrastes comprobados (claro / oscuro):
-   texto 15,86 / 16,98 · secundario 6,34 / 8,88 · enlace 6,59 / 9,63
-   botón 4,80 / 7,85 · borde fuerte 3,25 / 3,68.
+   texto 16,47 / 16,25 · secundario 7,56 / 8,10 · tenue 5,56 / 5,78
+   enlace 6,97 / 14,40 · botón 6,36 / 12,33 · relación 6,60 / 8,58
+   borde fuerte 3,64 / 3,05.
    ========================================================= */
 :root {
   color-scheme: light dark;
 
-  /* ---- Tipografía ---- */
+  /* ---- Tipografía: títulos en monoespaciada, texto en sans ---- */
   --font-body: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
-  --font-display: var(--font-body);
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+  --font-display: var(--font-mono);
 
-  /* ---- Superficies y texto ---- */
-  --bg: light-dark(#f3f4f2, #0f1215);
-  --surface: light-dark(#ffffff, #181d21);
-  --surface-2: light-dark(#ecefeb, #20262a);
-  --surface-3: light-dark(#e2e6e2, #293137);
-  --text: light-dark(#171a1b, #f1f4f3);
-  --muted: light-dark(#505b5f, #aab4b7);
-  --quiet: light-dark(#667175, #8f9a9e);
-  --line: light-dark(#c4cbc7, #48545a);
-  --line-strong: light-dark(#87918d, #6a777d);
+  /* ---- Superficies y texto: marino y acero ---- */
+  --bg: light-dark(#f1f4f0, #070e16);
+  --surface: light-dark(#ffffff, #0c1722);
+  --surface-2: light-dark(#e7ece4, #11202e);
+  --surface-3: light-dark(#dce3d8, #172a3b);
+  --text: light-dark(#0b1620, #e6ecef);
+  --muted: light-dark(#475663, #9fb0bc);
+  --quiet: light-dark(#5c6a76, #8394a1);
+  --line: light-dark(#bfcabb, #1f3447);
+  --line-strong: light-dark(#7c8a78, #4a6780);
 
-  /* ---- Acento naranja (acción, método) y secundario teal (relación, consulta) ---- */
-  --accent: light-dark(#c9461f, #ff8d68);
-  --accent-ink: light-dark(#a93413, #ffb097);
-  --accent-soft: light-dark(#f7e2db, #3b211a);
-  --accent-contrast: light-dark(#ffffff, #171a1b);
-  --relation: light-dark(#006f75, #74d7d8);
-  --relation-soft: light-dark(#d8eeee, #173638);
+  /* ---- Acento lima (acción, método) y secundario violeta (relación, consulta) ---- */
+  --accent: light-dark(#3d6b00, #a6e22e);
+  --accent-ink: light-dark(#355d00, #b9f03f);
+  --accent-soft: light-dark(#e3f1cf, #15260c);
+  --accent-contrast: light-dark(#ffffff, #07101a);
+  --relation: light-dark(#5a4fb0, #b3a8ff);
+  --relation-soft: light-dark(#e6e3f8, #221f3d);
   --success: light-dark(#276749, #71d2a4);
   --success-soft: light-dark(#e2f4ea, #153429);
   --danger: light-dark(#a53a35, #ff9c96);
   --danger-soft: light-dark(#ffe9e7, #3b1d1c);
-  --focus: light-dark(#745600, #ffe06b);
+  --focus: light-dark(#355d00, #d4ff6b);
+
+  /* ---- Brillo lima de los paneles destacados (solo en oscuro) ---- */
+  --glow: 0 0 0 1px light-dark(transparent, rgb(166 226 46 / 0.08)), 0 0 2.5rem light-dark(transparent, rgb(166 226 46 / 0.07));
 
   /* ---- Espacio, radios y medidas ---- */
   --space-1: 0.25rem;
@@ -125,9 +129,9 @@
   --space-16: 4rem;
   --space-24: 6rem;
 
-  --radius-s: 0.4rem;
-  --radius-m: 0.55rem;
-  --radius-l: 0.8rem;
+  --radius-s: 0.15rem;
+  --radius-m: 0.2rem;
+  --radius-l: 0.25rem;
   --shadow-panel: 0 1.2rem 3rem light-dark(rgb(14 20 24 / 0.16), rgb(0 0 0 / 0.5));
   --max: 82rem;
   --read: 46rem;
@@ -137,7 +141,7 @@
   --motion-base: 180ms;
   --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
 
-  /* ---- Partes de un comando: herramienta naranja, opción teal, valor ámbar ---- */
+  /* ---- Partes de un comando: herramienta lima, opción violeta, valor ámbar ---- */
   --tok-herramienta: var(--accent-ink);
   --tok-subcomando: var(--accent-ink);
   --tok-opcion: var(--relation);
@@ -163,9 +167,9 @@
   */
   --bg-elev: var(--surface);
   --bg-elev-2: var(--surface-2);
-  --bg-code: light-dark(#eef0ed, #0b0e10);
+  --bg-code: light-dark(#e9eee6, #050b11);
   --borde: var(--line);
-  --borde-suave: light-dark(#dde1de, #30393e);
+  --borde-suave: light-dark(#d3dbcf, #182b3b);
   --texto: var(--text);
   --texto-suave: var(--muted);
   --texto-tenue: var(--quiet);
@@ -235,6 +239,27 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/*
+  Fondo de pistas de circuito, como el del avatar. Es una capa fija y muy
+  tenue detrás de todo: el dibujo va como máscara y el color sale de un
+  token, así sirve para los dos temas sin duplicar el SVG.
+*/
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-color: light-dark(rgb(61 107 0 / 0.08), rgb(166 226 46 / 0.08));
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' fill='none' stroke='%23000' stroke-width='1.2'%3E%3Cpath d='M0 60h70l30 30v60l20 20h120M40 0v30l20 20M170 0v40l-30 30v40M240 200h-60l-20 20v20'/%3E%3Ccircle cx='40' cy='34' r='4'/%3E%3Ccircle cx='140' cy='114' r='4'/%3E%3Ccircle cx='176' cy='200' r='4'/%3E%3C/svg%3E") 0 0 / 240px 240px repeat;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240' fill='none' stroke='%23000' stroke-width='1.2'%3E%3Cpath d='M0 60h70l30 30v60l20 20h120M40 0v30l20 20M170 0v40l-30 30v40M240 200h-60l-20 20v20'/%3E%3Ccircle cx='40' cy='34' r='4'/%3E%3Ccircle cx='140' cy='114' r='4'/%3E%3Ccircle cx='176' cy='200' r='4'/%3E%3C/svg%3E") 0 0 / 240px 240px repeat;
+}
+
+/* Los antetítulos empiezan con un prompt, como en la terminal. */
+.eyebrow::before {
+  content: '> ' / '';
+}
+
 main {
   flex: 1;
   width: 100%;
@@ -249,7 +274,7 @@ h3,
 h4 {
   font-family: var(--font-display);
   line-height: 1.15;
-  font-weight: 650;
+  font-weight: 600; /* IBM Plex Mono solo se sirve en 400 y 600 */
   letter-spacing: -0.02em;
   margin: 2.25rem 0 0.75rem;
   text-wrap: balance;
@@ -257,7 +282,7 @@ h4 {
 
 h1 {
   font-size: clamp(2rem, 6vw, 3.25rem);
-  font-weight: 700;
+  font-weight: 600;
   letter-spacing: -0.045em;
   margin-top: 0;
 }
@@ -545,7 +570,7 @@ a.etiqueta:hover {
 
 /*
   Aviso de idioma: lo ponen las páginas en inglés cuyo texto sigue en castellano.
-  Es informativo, no un error, así que va con el teal de relación.
+  Es informativo, no un error, así que va con el color de relación.
 */
 .aviso-idioma {
   margin: 0 0 1.5rem;

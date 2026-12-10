@@ -1,0 +1,38 @@
+---
+// Logo de yConFi: el escudo con pistas de circuito de la bandana del avatar y
+// del banner de LinkedIn. Es una recreación en SVG (trazo, sin relleno) para
+// que se vea nítido a cualquier tamaño y tome el color del texto que lo rodea.
+// El mismo dibujo está en public/favicon.svg.
+interface Props {
+  /** Lado del logo. Por defecto 1.9rem. */
+  tamano?: string;
+  class?: string;
+}
+
+const { tamano = '1.9rem', class: clase } = Astro.props;
+---
+
+<svg
+  class:list={['logo', clase]}
+  style={`--lado: ${tamano}`}
+  viewBox="4 2 52 52"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="3.2"
+  stroke-linecap="square"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path d="M42.5 15.5V13.2C37 12.4 32.6 9.6 28.6 5.6C23.6 10.2 16.6 12.8 8.8 13.4V29C8.8 38.6 15.8 46.2 27.4 51L40.6 36.6H47"></path>
+  <path d="M22.9 38.9L37.7 22.9L43.4 21H47"></path>
+  <circle cx="50.3" cy="21" r="3.3"></circle>
+  <circle cx="50.3" cy="36.6" r="3.3"></circle>
+</svg>
+
+<style>
+  .logo {
+    width: var(--lado);
+    height: var(--lado);
+    flex-shrink: 0;
+  }
+</style>
