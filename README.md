@@ -129,10 +129,18 @@ Sans es una fuente **variable**: un solo archivo por subconjunto cubre de 100 a 
 guardan dos pesos, 400 y 600. De cada familia hay dos archivos, `latin` y `latin-ext`: el navegador
 solo descarga el que necesite según los caracteres de la página.
 
-### Avatar
+### Marca: logo, avatar y estilo
 
-`src/components/Avatar.astro` es la marca personal de la portada. Ahora mismo dibuja el monograma
-`~/` con CSS. Cuando esté el avatar definitivo, se cambia **solo ese archivo**.
+- **Logo** (el escudo con pistas de circuito): `src/components/Logo.astro`, en SVG y del color del texto.
+  Es una recreación a mano del logo de la bandana y del banner de LinkedIn. El mismo dibujo, sobre fondo
+  marino, es el favicon (`public/favicon.svg`, `favicon-32.png` y `apple-touch-icon.png`).
+- **Avatar**: `src/assets/avatar/ricardo.webp`. Lo usan la portada y `Avatar.astro`; para cambiarlo basta con
+  sustituir ese archivo.
+- **Estilo «Circuito»**: los colores (marino, acero y lima) y los radios están en los tokens de
+  `src/styles/global.css`. Los títulos van en IBM Plex Mono y el fondo lleva unas pistas de circuito muy
+  tenues (`body::before`).
+- **Vista previa al compartir**: `public/og/yconfi-es.png` y `yconfi-en.png` (1200×630). Si cambia la marca,
+  hay que regenerarlas.
 
 ---
 

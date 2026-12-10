@@ -9,6 +9,7 @@
 //
 // La cabecera nunca se oculta al hacer scroll: lo pide el handoff para que la
 // búsqueda y el menú estén siempre a mano y el foco nunca quede detrás.
+import Logo from './Logo.astro';
 import ThemeToggle from './ThemeToggle.astro';
 import SelectorIdioma from './SelectorIdioma.astro';
 import BotonUtil from './BotonUtil.astro';
@@ -29,7 +30,7 @@ const ruta = Astro.url.pathname;
 <header class="cabecera" data-cabecera>
   <div class="contenedor">
     <a href={rutaDe('inicio', idioma)} class="marca" aria-label={`yConFi · ${t.general.irAlInicio}`}>
-      <span class="marca-sello" aria-hidden="true">~/</span><span aria-hidden="true">yconfi</span>
+      <Logo class="marca-logo" /><span class="marca-nombre" aria-hidden="true">yConFi</span>
     </a>
 
     <!-- Sin JavaScript es un enlace a la Biblioteca; con él abre la búsqueda global. -->
@@ -92,8 +93,9 @@ const ruta = Astro.url.pathname;
     position: sticky;
     top: 0;
     z-index: 50;
-    border-bottom: 2px solid var(--line);
-    background: var(--surface);
+    border-bottom: 1px solid var(--accent);
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
+    backdrop-filter: blur(8px);
   }
 
   .contenedor {
@@ -123,11 +125,8 @@ const ruta = Astro.url.pathname;
     text-decoration: none;
   }
 
-  .marca-sello {
-    padding: 0.1rem 0.4rem;
-    border-radius: 0.2rem;
-    background: var(--accent);
-    color: var(--accent-contrast);
+  .marca-logo {
+    color: var(--accent-ink);
   }
 
   /* ---------- Botones de la barra (búsqueda y menú) ---------- */
