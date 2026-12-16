@@ -2468,6 +2468,21 @@ const john: Herramienta = {
       },
       valor: { nombre: { es: 'nombre', en: 'name' }, descripcion: { es: 'Nombre del formato, p. ej. netntlmv2.', en: 'Format name, e.g. netntlmv2.' } },
     },
+    {
+      nombres: ['--list'],
+      descripcion: {
+        es: 'Muestra información sobre lo que admite John; con --list=formats, todos los formatos de hash que reconoce.',
+        en: 'Lists capabilities; with --list=formats, all the supported hash formats.',
+      },
+      valor: { nombre: { es: 'qué', en: 'what' }, descripcion: { es: 'Qué listar, p. ej. formats. --list=help da la lista completa.', en: 'What to list, e.g. formats. --list=help gives the full list.' } },
+    },
+    {
+      nombres: ['--show'],
+      descripcion: {
+        es: 'Muestra las contraseñas ya crackeadas de los ficheros de hashes indicados.',
+        en: 'Shows the cracked passwords for the given password files.',
+      },
+    },
   ],
 };
 
@@ -2536,6 +2551,145 @@ const evilWinrm: Herramienta = {
   ],
 };
 
+// ============================================================
+// zip2john (John the Ripper jumbo) — https://github.com/openwall/john/blob/bleeding-jumbo/src/zip2john.c
+// ============================================================
+const zip2john: Herramienta = {
+  nombre: 'zip2john',
+  descripcion: {
+    es: 'Utilidad de John the Ripper (versión jumbo) que convierte un fichero ZIP cifrado en una línea de hash que John puede crackear. Escribe el resultado en la salida estándar.',
+    en: 'John the Ripper (jumbo) utility that processes input ZIP files into a format suitable for use with John. Output is written to standard output.',
+  },
+  categoria: 'Contraseñas',
+  docs: 'https://github.com/openwall/john/blob/bleeding-jumbo/src/zip2john.c',
+  variantes: {
+    es: 'Solo viene con la versión jumbo de John (la que traen Kali y Parrot); la versión básica 1.9.0 de algunos repositorios no la incluye.',
+    en: 'It only ships with the jumbo version of John (the one in Kali and Parrot); the core 1.9.0 version in some repositories does not include it.',
+  },
+  estilo: 'posix',
+  argumentos: {
+    es: 'Uno o varios ficheros ZIP.',
+    en: 'One or more ZIP files.',
+  },
+  opciones: [],
+};
+
+// ============================================================
+// unzip (Info-ZIP) — https://manpages.ubuntu.com/manpages/noble/man1/unzip.1.html
+// ============================================================
+const unzip: Herramienta = {
+  nombre: 'unzip',
+  descripcion: {
+    es: 'Lista, comprueba y extrae ficheros de un archivo ZIP. Sin opciones, extrae todo en el directorio actual; si algún fichero está cifrado, pide la contraseña sin mostrarla.',
+    en: 'Lists, tests and extracts compressed files in a ZIP archive. With no options it extracts everything into the current directory; if a member is encrypted, it prompts for the password without echoing it.',
+  },
+  categoria: 'Ficheros y búsqueda',
+  docs: 'https://manpages.ubuntu.com/manpages/noble/man1/unzip.1.html',
+  estilo: 'posix',
+  combinables: true,
+  argumentos: {
+    es: 'Archivo ZIP y, opcionalmente, los ficheros de dentro que se quieren extraer.',
+    en: 'ZIP archive and, optionally, the files inside it to extract.',
+  },
+  opciones: [
+    { nombres: ['-l'], descripcion: { es: 'Lista el contenido del archivo sin extraerlo.', en: 'Lists the archive contents without extracting.' } },
+    {
+      nombres: ['-d'],
+      descripcion: { es: 'Extrae en el directorio indicado en lugar del actual.', en: 'Extracts into the given directory instead of the current one.' },
+      valor: { nombre: { es: 'directorio', en: 'directory' }, descripcion: { es: 'Directorio de destino.', en: 'Target directory.' } },
+    },
+    {
+      nombres: ['-P'],
+      descripcion: {
+        es: 'Pasa la contraseña en la línea de comandos. Es inseguro: otros usuarios pueden ver la línea de comandos; mejor dejar que la pida.',
+        en: 'Gives the password on the command line. This is insecure: other users may see the command line; better let unzip prompt for it.',
+      },
+      valor: { nombre: { es: 'contraseña', en: 'password' }, descripcion: { es: 'Contraseña del ZIP.', en: 'ZIP password.' } },
+    },
+  ],
+};
+
+// ============================================================
+// gunzip (GNU gzip) — https://www.gnu.org/software/gzip/manual/gzip.html
+// ============================================================
+const gunzip: Herramienta = {
+  nombre: 'gunzip',
+  descripcion: {
+    es: 'Descomprime ficheros .gz: sustituye cada fichero comprimido por su versión descomprimida, sin la extensión .gz.',
+    en: 'Decompresses .gz files: replaces each compressed file with an uncompressed one, without the .gz extension.',
+  },
+  categoria: 'Ficheros y búsqueda',
+  docs: 'https://www.gnu.org/software/gzip/manual/gzip.html',
+  estilo: 'posix',
+  combinables: true,
+  argumentos: {
+    es: 'Ficheros comprimidos que se quieren descomprimir.',
+    en: 'Compressed files to decompress.',
+  },
+  opciones: [
+    { nombres: ['-k', '--keep'], descripcion: { es: 'Conserva el fichero comprimido en lugar de borrarlo.', en: 'Keeps the compressed file instead of deleting it.' } },
+    { nombres: ['-c', '--stdout'], descripcion: { es: 'Escribe el resultado en la salida estándar y deja el fichero original intacto.', en: 'Writes the output to standard output and leaves the original file unchanged.' } },
+  ],
+};
+
+// ============================================================
+// sqlmap — https://github.com/sqlmapproject/sqlmap/wiki/Usage
+// ============================================================
+const sqlmap: Herramienta = {
+  nombre: 'sqlmap',
+  descripcion: {
+    es: 'Herramienta automática de inyección SQL: detecta si un parámetro es inyectable, identifica el motor de base de datos y lo explota (extraer datos, leer ficheros o ejecutar comandos).',
+    en: 'Automatic SQL injection tool: detects whether a parameter is injectable, fingerprints the database engine and exploits it (dumping data, reading files or running commands).',
+  },
+  categoria: 'Explotación',
+  docs: 'https://github.com/sqlmapproject/sqlmap/wiki/Usage',
+  estilo: 'posix',
+  argumentos: null,
+  opciones: [
+    {
+      nombres: ['-u', '--url'],
+      descripcion: { es: 'URL objetivo, con el parámetro que se quiere probar (p. ej. ?id=1).', en: 'Target URL, including the parameter to test (e.g. ?id=1).' },
+      valor: { nombre: { es: 'URL', en: 'URL' }, descripcion: { es: 'URL entre comillas.', en: 'Quoted URL.' } },
+    },
+    {
+      nombres: ['--cookie'],
+      descripcion: { es: 'Valor de la cabecera HTTP Cookie que se envía en cada petición, p. ej. la cookie de sesión.', en: 'HTTP Cookie header value sent with every request, e.g. the session cookie.' },
+      valor: { nombre: { es: 'cookie', en: 'cookie' }, descripcion: { es: 'P. ej. "PHPSESSID=…".', en: 'E.g. "PHPSESSID=…".' } },
+    },
+    {
+      nombres: ['--os-shell'],
+      descripcion: {
+        es: 'Abre una shell interactiva del sistema operativo a través de la inyección, si los privilegios del usuario de la base de datos lo permiten.',
+        en: 'Prompts for an interactive operating system shell through the injection, when the database user\'s privileges allow it.',
+      },
+    },
+    { nombres: ['--batch'], descripcion: { es: 'No pregunta nada: usa siempre la respuesta por defecto.', en: 'Never asks for user input, uses the default behavior.' } },
+  ],
+};
+
+// ============================================================
+// vi (Vim) — https://vimhelp.org/various.txt.html
+// ============================================================
+const vi: Herramienta = {
+  nombre: 'vi',
+  descripcion: {
+    es: 'Editor de texto en terminal. Desde su línea de órdenes (las que empiezan por ":") puede ejecutar programas del sistema: ":!orden" ejecuta una orden y ":shell" abre una shell.',
+    en: 'Terminal text editor. From its command line (commands starting with ":") it can run system programs: ":!cmd" executes a command and ":shell" starts a shell.',
+  },
+  categoria: 'Ficheros y búsqueda',
+  docs: 'https://vimhelp.org/various.txt.html',
+  variantes: {
+    es: 'Explicaciones según Vim, que es el vi que instalan Debian, Ubuntu y derivadas. Otros vi (nvi, BusyBox) pueden variar.',
+    en: 'Explanations follow Vim, which is the vi that Debian, Ubuntu and their derivatives install. Other vi implementations (nvi, BusyBox) may differ.',
+  },
+  estilo: 'posix',
+  argumentos: {
+    es: 'Fichero o ficheros que se abren para editar.',
+    en: 'File or files to open for editing.',
+  },
+  opciones: [],
+};
+
 export const HERRAMIENTAS: Herramienta[] = [
   nmap,
   gobuster,
@@ -2572,6 +2726,11 @@ export const HERRAMIENTAS: Herramienta[] = [
   id,
   whoami,
   john,
+  zip2john,
+  unzip,
+  gunzip,
+  sqlmap,
+  vi,
   python3,
 ];
 
