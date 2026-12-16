@@ -60,6 +60,7 @@ const CATEGORIAS_EN: Traduccion = {
   'Información del sistema': 'System information',
   'Intérpretes': 'Interpreters',
   Nube: 'Cloud',
+  'Explotación': 'Exploitation',
 };
 
 /**

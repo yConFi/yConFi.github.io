@@ -34,7 +34,8 @@ export type Categoria =
   | 'Ficheros y búsqueda'
   | 'Información del sistema'
   | 'Intérpretes'
-  | 'Nube';
+  | 'Nube'
+  | 'Explotación';
 
 export interface ValorOpcion {
   /** Nombre corto del valor, p. ej. "puertos" o "fichero". */
