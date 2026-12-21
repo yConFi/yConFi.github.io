@@ -2690,6 +2690,111 @@ const vi: Herramienta = {
   opciones: [],
 };
 
+// ============================================================
+// cp, chmod (GNU coreutils 9.4) — https://man7.org/linux/man-pages/man1/cp.1.html
+// ============================================================
+const cp: Herramienta = {
+  nombre: 'cp',
+  descripcion: {
+    es: 'Copia ficheros y directorios.',
+    en: 'Copies files and directories.',
+  },
+  categoria: 'Ficheros y búsqueda',
+  docs: 'https://man7.org/linux/man-pages/man1/cp.1.html',
+  estilo: 'posix',
+  combinables: true,
+  argumentos: {
+    es: 'Origen y destino. Con varios orígenes, el último argumento tiene que ser un directorio.',
+    en: 'Source and destination. With several sources, the last argument has to be a directory.',
+  },
+  opciones: [
+    { nombres: ['-r', '-R', '--recursive'], descripcion: { es: 'Copia los directorios con todo su contenido.', en: 'Copies directories recursively.' } },
+    { nombres: ['-a', '--archive'], descripcion: { es: 'Copia recursiva que conserva permisos, propietario, fechas y enlaces (equivale a -dR --preserve=all).', en: 'Recursive copy that keeps permissions, ownership, timestamps and links (same as -dR --preserve=all).' } },
+    { nombres: ['-p'], descripcion: { es: 'Conserva los permisos, el propietario y las fechas.', en: 'Keeps the mode, ownership and timestamps.' } },
+    { nombres: ['-i', '--interactive'], descripcion: { es: 'Pregunta antes de sobrescribir un fichero.', en: 'Asks before overwriting a file.' } },
+    { nombres: ['-n', '--no-clobber'], descripcion: { es: 'No sobrescribe ficheros que ya existen.', en: 'Does not overwrite existing files.' } },
+    { nombres: ['-f', '--force'], descripcion: { es: 'Si un fichero de destino no se puede abrir, lo borra y lo vuelve a intentar.', en: 'If a destination file cannot be opened, removes it and tries again.' } },
+    { nombres: ['-v', '--verbose'], descripcion: { es: 'Explica lo que va haciendo.', en: 'Explains what is being done.' } },
+  ],
+};
+
+// https://man7.org/linux/man-pages/man1/chmod.1.html
+const chmod: Herramienta = {
+  nombre: 'chmod',
+  descripcion: {
+    es: 'Cambia los permisos de ficheros y directorios. El modo puede ser simbólico (u/g/o/a, + - =, r w x s t; p. ej. +x añade el permiso de ejecución) u octal (p. ej. 755).',
+    en: 'Changes the mode bits of files and directories. The mode can be symbolic (u/g/o/a, + - =, r w x s t; e.g. +x adds execute permission) or octal (e.g. 755).',
+  },
+  categoria: 'Privilegios',
+  docs: 'https://man7.org/linux/man-pages/man1/chmod.1.html',
+  estilo: 'posix',
+  combinables: true,
+  argumentos: {
+    es: 'El modo y después los ficheros. Sin u, g, o ni a delante (como en +x), el cambio se aplica a todos, salvo los bits que quite la umask.',
+    en: 'The mode, then the files. With no u, g, o or a in front (as in +x), the change applies to everyone, except the bits the umask removes.',
+  },
+  opciones: [
+    { nombres: ['-R', '--recursive'], descripcion: { es: 'Cambia también el contenido de los directorios, de forma recursiva.', en: 'Also changes the contents of directories, recursively.' } },
+    { nombres: ['-v', '--verbose'], descripcion: { es: 'Informa de cada fichero procesado.', en: 'Reports every file processed.' } },
+    { nombres: ['-c', '--changes'], descripcion: { es: 'Como -v, pero solo informa cuando hay un cambio.', en: 'Like -v, but reports only when a change is made.' } },
+    { nombres: ['-f', '--silent', '--quiet'], descripcion: { es: 'Oculta la mayoría de los mensajes de error.', en: 'Suppresses most error messages.' } },
+    { nombres: ['--reference'], descripcion: { es: 'Copia los permisos de otro fichero en lugar de indicar un modo.', en: "Uses another file's mode instead of a MODE value." }, valor: { nombre: { es: 'fichero', en: 'file' }, descripcion: { es: 'Fichero del que se copian los permisos.', en: 'File whose mode gets copied.' }, soloConIgual: true } },
+  ],
+};
+
+// ============================================================
+// su (util-linux 2.39) — https://man7.org/linux/man-pages/man1/su.1.html
+// ============================================================
+const su: Herramienta = {
+  nombre: 'su',
+  descripcion: {
+    es: 'Ejecuta una shell (o un comando) como otro usuario, después de pedir la contraseña de ese usuario. Sin usuario, cambia a root.',
+    en: "Runs a shell (or a command) as another user, after asking for that user's password. With no user, it switches to root.",
+  },
+  categoria: 'Privilegios',
+  docs: 'https://man7.org/linux/man-pages/man1/su.1.html',
+  variantes: {
+    es: 'En Debian y Ubuntu, su viene de util-linux desde 2019 (antes, del paquete login de shadow). Las opciones de aquí están en las dos; otras, como --pty, solo en util-linux. Para escribir la contraseña necesita una terminal: en una shell inversa sin TTY suele fallar.',
+    en: 'On Debian and Ubuntu, su has come from util-linux since 2019 (before that, from the shadow login package). The options here exist in both; others, such as --pty, only in util-linux. It needs a terminal to read the password: in a reverse shell without a TTY it usually fails.',
+  },
+  estilo: 'posix',
+  combinables: false,
+  argumentos: {
+    es: 'Usuario al que se cambia (por defecto, root). Lo que va después se pasa a su shell.',
+    en: 'User to switch to (root by default). Anything after it is passed to their shell.',
+  },
+  opciones: [
+    { nombres: ['-', '-l', '--login'], descripcion: { es: 'Inicia una shell de inicio de sesión: limpia el entorno, fija HOME, SHELL, USER, LOGNAME y PATH, y entra en el directorio personal del usuario.', en: "Starts a login shell: clears the environment, sets HOME, SHELL, USER, LOGNAME and PATH, and changes to the user's home directory." } },
+    { nombres: ['-c', '--command'], descripcion: { es: 'Ejecuta ese comando con la shell del usuario en lugar de abrir una shell interactiva.', en: "Runs that command with the user's shell instead of opening an interactive shell." }, valor: { nombre: { es: 'comando', en: 'command' }, descripcion: { es: 'Comando que se ejecuta.', en: 'Command to run.' } } },
+    { nombres: ['-s', '--shell'], descripcion: { es: 'Usa esa shell en lugar de la del usuario (se ignora si el usuario tiene una shell restringida y no eres root).', en: "Uses that shell instead of the user's (ignored if the user has a restricted shell and you are not root)." }, valor: { nombre: { es: 'shell', en: 'shell' }, descripcion: { es: 'Ruta de la shell.', en: 'Path of the shell.' } } },
+    { nombres: ['-m', '-p', '--preserve-environment'], descripcion: { es: 'Conserva todo el entorno actual (no cambia HOME, SHELL, USER ni LOGNAME).', en: 'Keeps the whole environment (does not set HOME, SHELL, USER or LOGNAME).' } },
+  ],
+};
+
+// ============================================================
+// export (orden interna de Bash) — https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html
+// ============================================================
+const exportar: Herramienta = {
+  nombre: 'export',
+  descripcion: {
+    es: 'Orden interna del shell: marca variables para que pasen al entorno de los comandos que se ejecuten después. Con NOMBRE=valor, además, les da ese valor.',
+    en: 'Shell builtin: marks variables so they get passed to the environment of the commands run afterwards. With NAME=value, it also sets that value.',
+  },
+  categoria: 'Información del sistema',
+  docs: 'https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html',
+  estilo: 'posix',
+  combinables: true,
+  argumentos: {
+    es: 'Variables, con o sin valor (NOMBRE o NOMBRE=valor). Sin argumentos, lista las variables exportadas.',
+    en: 'Variables, with or without a value (NAME or NAME=value). With no arguments, lists the exported variables.',
+  },
+  opciones: [
+    { nombres: ['-p'], descripcion: { es: 'Lista todas las variables exportadas.', en: 'Lists every exported variable.' } },
+    { nombres: ['-n'], descripcion: { es: 'Quita la marca de exportación a esas variables.', en: 'Removes the export property from those variables.' } },
+    { nombres: ['-f'], descripcion: { es: 'Los nombres se refieren a funciones, no a variables.', en: 'The names refer to functions, not variables.' } },
+  ],
+};
+
 export const HERRAMIENTAS: Herramienta[] = [
   nmap,
   gobuster,
@@ -2732,6 +2837,10 @@ export const HERRAMIENTAS: Herramienta[] = [
   sqlmap,
   vi,
   python3,
+  cp,
+  chmod,
+  su,
+  exportar,
 ];
 
 // ============================================================

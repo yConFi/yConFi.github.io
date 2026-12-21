@@ -89,6 +89,12 @@ esa traducción, `npm run build` falla al generar las páginas en inglés.
 - Análisis de documentos PDF
 - Wayback Machine
 - Contraseñas débiles
+- IDOR
+- Manipulación de cookies
+- Subida de archivos
+- Reutilización de contraseñas
+- SUID
+- Secuestro del PATH
 
 ### Estructura
 
