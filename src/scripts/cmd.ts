@@ -6,7 +6,8 @@
 // - Al explorar, el token actual tiene tabindex="0" y el foco. Flechas mueven,
 //   Inicio/Fin van a los extremos y Escape sale devolviendo el foco al botón.
 // - Al salir del comando con Tab, vuelve al reposo (pero la explicación se queda).
-// - Clic o toque en un token: lo selecciona.
+// - Clic o toque en un token: lo selecciona. Otro clic en el mismo token lo
+//   deselecciona: la explicación se pliega y vuelve la ayuda de uso.
 // La explicación se copia a una región aria-live="polite" del propio comando.
 //
 // Un solo conjunto de escuchadores para toda la página (delegación), así da igual
@@ -18,16 +19,33 @@ const tokensDe = (figura: HTMLElement) => [...figura.querySelectorAll<HTMLButton
 const figuraDe = (el: Element | null) => el?.closest<HTMLElement>('[data-cmd]') ?? null;
 const botonExplorar = (figura: HTMLElement) => figura.querySelector<HTMLButtonElement>('[data-explorar]');
 
+// La ayuda de uso que trae cada comando, para poder volver a ella al deseleccionar.
+const ayudas = new WeakMap<HTMLElement, string>();
+const regionDe = (figura: HTMLElement) => figura.querySelector<HTMLElement>('[data-explicacion]');
+
 /** Marca el token como seleccionado y pinta su explicación. */
 function seleccionar(figura: HTMLElement, token: HTMLButtonElement): void {
   for (const otro of tokensDe(figura)) {
     if (otro === token) otro.dataset.activo = '';
     else delete otro.dataset.activo;
+    otro.setAttribute('aria-pressed', String(otro === token));
   }
   const origen = document.getElementById(token.dataset.explica ?? '');
-  const region = figura.querySelector<HTMLElement>('[data-explicacion]');
+  const region = regionDe(figura);
+  if (region && !ayudas.has(figura)) ayudas.set(figura, region.innerHTML);
   // El contenido viene del propio HTML generado en la compilación, nunca de fuera.
   if (origen && region) region.innerHTML = origen.innerHTML;
+}
+
+/** Quita la selección y vuelve a mostrar la ayuda de uso. */
+function deseleccionar(figura: HTMLElement): void {
+  for (const otro of tokensDe(figura)) {
+    delete otro.dataset.activo;
+    otro.setAttribute('aria-pressed', 'false');
+  }
+  const region = regionDe(figura);
+  const ayuda = ayudas.get(figura);
+  if (region && ayuda !== undefined) region.innerHTML = ayuda;
 }
 
 /** Roving tabindex: solo el token indicado es alcanzable con Tab. */
@@ -136,7 +154,14 @@ export function iniciarCmd(): void {
     }
 
     const token = objetivo?.closest<HTMLButtonElement>('[data-tokens] .tok');
-    if (token) entrar(figura, token);
+    if (!token) return;
+    if ('activo' in token.dataset) {
+      // Segundo clic en el mismo token: se pliega. El foco se queda en el token
+      // para no perder el sitio con el teclado.
+      deseleccionar(figura);
+    } else {
+      entrar(figura, token);
+    }
   });
 
   document.addEventListener('keydown', (e) => {
