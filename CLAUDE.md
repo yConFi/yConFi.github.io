@@ -72,6 +72,7 @@ esa traducción, `npm run build` falla al generar las páginas en inglés.
 - Rsync
 - Inyección SQL
 - MySQL
+- MSSQL
 - MariaDB
 - Inyección de comandos
 - SSH

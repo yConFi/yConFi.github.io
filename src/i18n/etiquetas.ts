@@ -99,6 +99,7 @@ const TECNICAS_EN: Traduccion = {
   MariaDB: 'MariaDB',
   MongoDB: 'MongoDB',
   MySQL: 'MySQL',
+  MSSQL: 'MSSQL',
   PostgreSQL: 'PostgreSQL',
   RDP: 'RDP',
   Redis: 'Redis',
