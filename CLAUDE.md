@@ -96,6 +96,7 @@ esa traducción, `npm run build` falla al generar las páginas en inglés.
 - Reutilización de contraseñas
 - SUID
 - Secuestro del PATH
+- Log4Shell
 
 ### Estructura
 

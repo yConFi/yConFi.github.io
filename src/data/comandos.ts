@@ -2841,6 +2841,291 @@ const exportar: Herramienta = {
   ],
 };
 
+// ============================================================
+// tcpdump — página man tcpdump(8), tcpdump 4.99.4 (Ubuntu 24.04)
+// ============================================================
+const tcpdump: Herramienta = {
+  nombre: 'tcpdump',
+  descripcion: {
+    es: 'Captura el tráfico de una interfaz de red y muestra una línea por cada paquete que cumpla la expresión de filtro.',
+    en: 'Captures the traffic on a network interface and prints a description of each packet that matches the filter expression.',
+  },
+  categoria: 'Escaneo de red',
+  docs: 'https://www.tcpdump.org/manpages/tcpdump.1.html',
+  variantes: {
+    es: 'Capturar en una interfaz suele necesitar privilegios de root (por eso se lanza con sudo).',
+    en: 'Capturing on an interface usually needs root privileges (hence running it with sudo).',
+  },
+  estilo: 'posix',
+  combinables: true,
+  argumentos: {
+    es: 'Expresión de filtro (sintaxis de pcap-filter): qué paquetes se muestran, p. ej. "port 389" o "host 10.10.10.10". Sin expresión, se muestran todos.',
+    en: 'Filter expression (pcap-filter syntax): which packets get printed, e.g. "port 389" or "host 10.10.10.10". With no expression, every packet is printed.',
+  },
+  opciones: [
+    {
+      nombres: ['-i', '--interface'],
+      descripcion: {
+        es: 'Interfaz en la que se escucha. Si no se indica, tcpdump usa la interfaz activa con el número más bajo (sin contar loopback).',
+        en: 'Interface to listen on. If unspecified, tcpdump uses the lowest numbered, configured up interface (excluding loopback).',
+      },
+      valor: { nombre: { es: 'interfaz', en: 'interface' }, descripcion: { es: 'Nombre de la interfaz, p. ej. eth0 o tun0 (any = todas).', en: 'Interface name, e.g. eth0 or tun0 (any = all of them).' } },
+    },
+    { nombres: ['-n'], descripcion: { es: 'No convierte direcciones (IP, puertos…) en nombres.', en: "Don't convert addresses (host addresses, port numbers, etc.) to names." } },
+    { nombres: ['-v'], descripcion: { es: 'Salida más detallada.', en: 'Produces (slightly more) verbose output.' } },
+  ],
+};
+
+// ============================================================
+// git — https://git-scm.com/docs/git-clone (página man git-clone, Git 2.43)
+// ============================================================
+const git: Herramienta = {
+  nombre: 'git',
+  descripcion: {
+    es: 'Sistema de control de versiones distribuido.',
+    en: 'Distributed version control system.',
+  },
+  categoria: 'Ficheros y búsqueda',
+  docs: 'https://git-scm.com/docs',
+  estilo: 'posix',
+  argumentos: {
+    es: 'Argumentos de la orden de git que se ejecuta.',
+    en: 'Arguments of the git command being run.',
+  },
+  opciones: [],
+  subcomandos: [
+    {
+      nombre: 'clone',
+      descripcion: {
+        es: 'Clona un repositorio en un directorio nuevo (por defecto, con el nombre del repositorio) y deja preparada su rama principal.',
+        en: "Clones a repository into a newly created directory (named after the repository by default) and checks out an initial branch forked from the cloned repository's active branch.",
+      },
+      opciones: [
+        { nombres: ['--depth'], descripcion: { es: 'Clonado superficial: solo trae ese número de commits del historial.', en: 'Creates a shallow clone with a history truncated to that number of commits.' }, valor: { nombre: { es: 'commits', en: 'depth' }, descripcion: { es: 'Número de commits.', en: 'Number of commits.' } } },
+      ],
+    },
+  ],
+};
+
+// ============================================================
+// mvn (Apache Maven) — página man mvn(1) y
+// https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html (consultada el 22/12/2026)
+// ============================================================
+const mvn: Herramienta = {
+  nombre: 'mvn',
+  descripcion: {
+    es: 'Apache Maven: herramienta para compilar y empaquetar proyectos Java a partir de su pom.xml, descargando las dependencias que necesitan.',
+    en: 'Apache Maven: software project management and comprehension tool that builds Java projects from their pom.xml, fetching the dependencies they need.',
+  },
+  categoria: 'Intérpretes',
+  docs: 'https://maven.apache.org/guides/introduction/introduction-to-the-lifecycle.html',
+  estilo: 'posix',
+  combinables: false,
+  argumentos: {
+    es: 'Fases del ciclo de vida o goals que se ejecutan. Una fase ejecuta antes todas las anteriores del ciclo por defecto (validate, compile, test…). package compila el código y lo empaqueta en su formato distribuible, p. ej. un JAR.',
+    en: 'Lifecycle phases or goals to run. A phase first runs every preceding phase of the default lifecycle (validate, compile, test…). package takes the compiled code and packages it in its distributable format, such as a JAR.',
+  },
+  opciones: [
+    { nombres: ['-q', '--quiet'], descripcion: { es: 'Solo muestra los errores.', en: 'Quiet output - only show errors.' } },
+    { nombres: ['-D', '--define'], descripcion: { es: 'Define una propiedad del sistema.', en: 'Defines a system property.' }, valor: { nombre: { es: 'propiedad', en: 'property' }, descripcion: { es: 'nombre=valor.', en: 'name=value.' } } },
+  ],
+};
+
+// ============================================================
+// base64 (GNU coreutils 9.4) — https://www.gnu.org/software/coreutils/manual/html_node/base64-invocation.html
+// ============================================================
+const base64: Herramienta = {
+  nombre: 'base64',
+  descripcion: {
+    es: 'Codifica en base64 (o descodifica) un fichero o la entrada estándar y lo escribe en la salida estándar.',
+    en: 'Base64 encodes or decodes FILE, or standard input, to standard output.',
+  },
+  categoria: 'Ficheros y búsqueda',
+  docs: 'https://www.gnu.org/software/coreutils/manual/html_node/base64-invocation.html',
+  estilo: 'posix',
+  combinables: true,
+  argumentos: {
+    es: 'Fichero que se codifica. Sin fichero (o con -), lee la entrada estándar.',
+    en: 'File to encode. With no FILE, or when FILE is -, it reads standard input.',
+  },
+  opciones: [
+    { nombres: ['-d', '--decode'], descripcion: { es: 'Descodifica en lugar de codificar.', en: 'Decodes data.' } },
+    { nombres: ['-w', '--wrap'], descripcion: { es: 'Corta las líneas codificadas cada ese número de caracteres (76 por defecto; 0 = no cortar).', en: 'Wraps encoded lines after that many characters (default 76). 0 disables line wrapping.' }, valor: { nombre: { es: 'columnas', en: 'columns' }, descripcion: { es: 'Caracteres por línea.', en: 'Characters per line.' } } },
+  ],
+};
+
+// ============================================================
+// java (OpenJDK 21) — https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html
+// ============================================================
+const java: Herramienta = {
+  nombre: 'java',
+  descripcion: {
+    es: 'Arranca una aplicación Java: inicia la máquina virtual de Java (JVM), carga la clase indicada y llama a su método main().',
+    en: "Launches a Java application: it starts the Java Virtual Machine (JVM), loads the specified class, and calls that class's main() method.",
+  },
+  categoria: 'Intérpretes',
+  docs: 'https://docs.oracle.com/en/java/javase/21/docs/specs/man/java.html',
+  estilo: 'exacto',
+  argumentos: {
+    es: 'Clase principal (o fichero) que se ejecuta. Lo que va después se pasa como argumentos a la aplicación.',
+    en: 'Main class (or source file) to run. Anything after it is passed as arguments to the application.',
+  },
+  opciones: [
+    {
+      nombres: ['-jar'],
+      descripcion: {
+        es: 'Ejecuta un programa empaquetado en un JAR, cuyo manifiesto indica la clase principal (Main-Class). Lo que va después del JAR son argumentos del programa, no de java.',
+        en: 'Executes a program encapsulated in a JAR file, whose manifest names the main class (Main-Class). Anything after the JAR is passed to the program, not to java.',
+      },
+      valor: { nombre: { es: 'jar', en: 'jarfile' }, descripcion: { es: 'Fichero JAR que se ejecuta.', en: 'JAR file to run.' } },
+      terminaOpciones: true,
+    },
+  ],
+};
+
+// ============================================================
+// script (util-linux 2.39) — https://man7.org/linux/man-pages/man1/script.1.html
+// ============================================================
+const script: Herramienta = {
+  nombre: 'script',
+  descripcion: {
+    es: 'Graba todo lo que pasa en una sesión de terminal en un fichero. Para hacerlo, abre la shell dentro de una pseudoterminal (TTY) nueva.',
+    en: 'Makes a typescript of everything on your terminal session. To do so, it runs the shell inside a new pseudoterminal (TTY).',
+  },
+  categoria: 'Intérpretes',
+  docs: 'https://man7.org/linux/man-pages/man1/script.1.html',
+  variantes: {
+    es: 'Grabar a /dev/null es un truco habitual en shells inversas: no se guarda nada, pero la shell que abre script tiene TTY, y con ella prompt y control de trabajos.',
+    en: 'Logging to /dev/null is a common trick in reverse shells: nothing is saved, but the shell script opens has a TTY, and with it a prompt and job control.',
+  },
+  estilo: 'posix',
+  combinables: true,
+  argumentos: {
+    es: 'Fichero donde se guarda la sesión (por defecto, typescript).',
+    en: 'File the session is saved to (typescript by default).',
+  },
+  opciones: [
+    {
+      nombres: ['-c', '--command'],
+      descripcion: {
+        es: 'Ejecuta ese comando en lugar de una shell interactiva.',
+        en: 'Runs the command rather than an interactive shell.',
+      },
+      valor: { nombre: { es: 'comando', en: 'command' }, descripcion: { es: 'Comando que se ejecuta dentro de la pseudoterminal.', en: 'Command to run inside the pseudoterminal.' } },
+    },
+    { nombres: ['-q', '--quiet'], descripcion: { es: 'No muestra los mensajes de inicio y fin.', en: 'Does not write start and done messages.' } },
+  ],
+};
+
+// ============================================================
+// ps (procps-ng 4.0.4) — https://man7.org/linux/man-pages/man1/ps.1.html
+// ============================================================
+const ps: Herramienta = {
+  nombre: 'ps',
+  descripcion: {
+    es: 'Muestra información sobre los procesos que están en marcha.',
+    en: 'Reports a snapshot of the current processes.',
+  },
+  categoria: 'Información del sistema',
+  docs: 'https://man7.org/linux/man-pages/man1/ps.1.html',
+  variantes: {
+    es: 'Acepta tres tipos de opciones: UNIX (con guion, -ef), BSD (sin guion, aux) y GNU largas (--sort). Las BSD se pueden agrupar y no llevan guion.',
+    en: 'It accepts three kinds of options: UNIX (with a dash, -ef), BSD (without a dash, aux) and GNU long options (--sort). BSD options may be grouped and must not be used with a dash.',
+  },
+  estilo: 'posix',
+  combinables: true,
+  argumentos: {
+    es: 'Opciones de estilo BSD, sin guion y agrupables. Por ejemplo, aux: a y x juntas listan todos los procesos del sistema (con o sin terminal) y u usa un formato orientado al usuario (usuario, %CPU, %MEM, orden completa…).',
+    en: 'BSD-style options, without a dash and groupable. For example, aux: a and x together list every process on the system (with or without a terminal), and u uses a user-oriented format (user, %CPU, %MEM, full command…).',
+  },
+  opciones: [
+    { nombres: ['-e', '-A'], descripcion: { es: 'Selecciona todos los procesos.', en: 'Selects all processes.' } },
+    { nombres: ['-f'], descripcion: { es: 'Formato completo.', en: 'Does full-format listing.' } },
+  ],
+};
+
+// ============================================================
+// mongo (shell clásico de MongoDB) — página man mongo(1) del paquete mongodb-clients 3.6 (Ubuntu 20.04)
+// ============================================================
+const mongo: Herramienta = {
+  nombre: 'mongo',
+  descripcion: {
+    es: 'El shell clásico de MongoDB: una consola interactiva de JavaScript para consultar y administrar la base de datos (show dbs, use, db.<colección>.find()…).',
+    en: 'The legacy MongoDB shell: an interactive JavaScript shell interface to MongoDB for querying and administering the database (show dbs, use, db.<collection>.find()…).',
+  },
+  categoria: 'Conexiones',
+  docs: 'https://manpages.ubuntu.com/manpages/focal/man1/mongo.1.html',
+  variantes: {
+    es: 'Es el cliente que traen las versiones antiguas de MongoDB (en Unified, la 3.6). En las modernas su lugar lo ocupa mongosh, que tiene su propia entrada en este diccionario. Explicaciones según la página man del paquete mongodb-clients 3.6 de Ubuntu 20.04.',
+    en: 'It is the client shipped with older MongoDB releases (3.6 on Unified). Modern releases use mongosh instead, which has its own entry in this dictionary. Explanations follow the man page of the Ubuntu 20.04 mongodb-clients 3.6 package.',
+  },
+  estilo: 'posix',
+  combinables: false,
+  argumentos: {
+    es: 'Base de datos a la que se conecta (o host:puerto/base) y, opcionalmente, un fichero .js que se ejecuta.',
+    en: 'Database to connect to (or host:port/database) and, optionally, a .js file to run.',
+  },
+  opciones: [
+    {
+      nombres: ['--port'],
+      descripcion: {
+        es: 'Puerto en el que escucha el servidor. Si no se indica, el 27017, el puerto por defecto de mongod.',
+        en: 'Specifies the port where the mongod or mongos instance is listening. Unless specified, mongo connects on port 27017, the default mongod port.',
+      },
+      valor: { nombre: { es: 'puerto', en: 'port' }, descripcion: { es: 'Puerto TCP del servidor MongoDB.', en: 'TCP port of the MongoDB server.' } },
+    },
+    {
+      nombres: ['--host'],
+      descripcion: {
+        es: 'Servidor al que se conecta. Si no se indica, localhost.',
+        en: 'Specifies the host where the mongod or mongos is running. By default it connects to localhost.',
+      },
+      valor: { nombre: { es: 'host', en: 'host' }, descripcion: { es: 'Nombre o IP del servidor.', en: 'Hostname or IP of the server.' } },
+    },
+    {
+      nombres: ['--eval'],
+      descripcion: {
+        es: 'Evalúa la expresión de JavaScript que se le pasa.',
+        en: 'Evaluates a JavaScript expression specified as an argument to this option.',
+      },
+      valor: { nombre: { es: 'JavaScript', en: 'JavaScript' }, descripcion: { es: 'Código que se ejecuta.', en: 'Code to run.' } },
+    },
+  ],
+};
+
+// ============================================================
+// mkpasswd (paquete whois 5.5.22) — https://manpages.debian.org/bookworm/whois/mkpasswd.1.en.html
+// ============================================================
+const mkpasswd: Herramienta = {
+  nombre: 'mkpasswd',
+  descripcion: {
+    es: 'Calcula el hash de una contraseña con la función crypt(3) de la libc, el mismo formato que usa /etc/shadow.',
+    en: 'Encrypts the given password with the crypt(3) libc function, the same format /etc/shadow uses.',
+  },
+  categoria: 'Contraseñas',
+  docs: 'https://manpages.debian.org/bookworm/whois/mkpasswd.1.en.html',
+  variantes: {
+    es: 'Es el mkpasswd del paquete whois (Debian, Ubuntu, Kali, Parrot). Otros sistemas tienen programas distintos con el mismo nombre. Además de los nombres que da -m help, acepta alias como sha-512 (comprobado en whois 5.5.22).',
+    en: 'This is the mkpasswd from the whois package (Debian, Ubuntu, Kali, Parrot). Other systems ship different programs under the same name. Besides the names listed by -m help, it accepts aliases such as sha-512 (checked on whois 5.5.22).',
+  },
+  estilo: 'posix',
+  combinables: false,
+  argumentos: {
+    es: 'Contraseña de la que se calcula el hash y, opcionalmente, la sal.',
+    en: 'Password to hash and, optionally, the salt.',
+  },
+  opciones: [
+    {
+      nombres: ['-m', '--method'],
+      descripcion: {
+        es: 'Algoritmo de hash. Con -m help muestra la lista de los disponibles.',
+        en: 'Computes the password using that method. With -m help it prints the list of available methods.',
+      },
+      valor: { nombre: { es: 'método', en: 'method' }, descripcion: { es: 'Método, p. ej. sha512crypt (SHA-512, hashes $6$), yescrypt o md5crypt.', en: 'Method, e.g. sha512crypt (SHA-512, $6$ hashes), yescrypt or md5crypt.' } },
+    },
+  ],
+};
+
 export const HERRAMIENTAS: Herramienta[] = [
   nmap,
   gobuster,
@@ -2888,6 +3173,15 @@ export const HERRAMIENTAS: Herramienta[] = [
   chmod,
   su,
   exportar,
+  tcpdump,
+  git,
+  mvn,
+  base64,
+  java,
+  script,
+  ps,
+  mongo,
+  mkpasswd,
 ];
 
 // ============================================================

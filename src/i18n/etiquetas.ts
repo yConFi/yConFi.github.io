@@ -84,6 +84,7 @@ const TECNICAS_EN: Traduccion = {
   'Fuerza bruta de directorios': 'Directory brute forcing',
   'Inyección de comandos': 'Command injection',
   'Inyección SQL': 'SQL injection',
+  Log4Shell: 'Log4Shell',
   Jenkins: 'Jenkins',
   'Shell inversa': 'Reverse shell',
   IDOR: 'Insecure Direct Object Reference (IDOR)',
