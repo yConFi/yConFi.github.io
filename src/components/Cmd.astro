@@ -62,7 +62,7 @@ const escapar = (s: string) =>
 const codigo = segmentos
   .map((s, i) => {
     const espacio = i > 0 && !s.pegadoAlAnterior ? ' ' : '';
-    return `${espacio}<button type="button" class="tok tok-${s.clase}" tabindex="-1" data-explica="${id}-${i}">${escapar(s.texto)}</button>`;
+    return `${espacio}<button type="button" class="tok tok-${s.clase}" tabindex="-1" aria-pressed="false" data-explica="${id}-${i}">${escapar(s.texto)}</button>`;
   })
   .join('');
 ---
