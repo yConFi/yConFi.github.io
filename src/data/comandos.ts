@@ -2552,6 +2552,52 @@ const evilWinrm: Herramienta = {
 };
 
 // ============================================================
+// impacket-mssqlclient (Impacket) — https://github.com/fortra/impacket/blob/impacket_0_12_0/examples/mssqlclient.py
+// ============================================================
+const impacketMssqlclient: Herramienta = {
+  nombre: 'impacket-mssqlclient',
+  descripcion: {
+    es: 'Cliente de Microsoft SQL Server (protocolo TDS, con soporte de SSL) de la colección Impacket. Abre una consola SQL que, además de consultas, ofrece órdenes propias como enable_xp_cmdshell o xp_cmdshell (escribe "help" para verlas).',
+    en: 'Microsoft SQL Server client (TDS protocol, SSL supported) from the Impacket collection. It opens a SQL console that, besides queries, offers its own commands such as enable_xp_cmdshell or xp_cmdshell (type "help" to list them).',
+  },
+  categoria: 'Conexiones',
+  docs: 'https://github.com/fortra/impacket/blob/impacket_0_12_0/examples/mssqlclient.py',
+  variantes: {
+    es: 'En el proyecto Impacket el script se llama mssqlclient.py; los paquetes de Kali y Parrot lo instalan como impacket-mssqlclient. Explicaciones según Impacket 0.12.0. Sus opciones largas llevan un solo guion (-windows-auth).',
+    en: 'In the Impacket project the script is called mssqlclient.py; the Kali and Parrot packages install it as impacket-mssqlclient. Explanations follow Impacket 0.12.0. Its long options take a single dash (-windows-auth).',
+  },
+  estilo: 'exacto',
+  argumentos: {
+    es: 'Objetivo con la forma [[dominio/]usuario[:contraseña]@]servidor. Si no se da la contraseña, la pide.',
+    en: 'Target in the form [[domain/]username[:password]@]<targetName or address>. If the password is left out, it asks for it.',
+  },
+  opciones: [
+    {
+      nombres: ['-windows-auth'],
+      descripcion: {
+        es: 'Usa la autenticación de Windows (una cuenta de Windows o del dominio) en lugar de un inicio de sesión propio de SQL Server. Por defecto no se usa.',
+        en: 'Uses Windows Authentication (a Windows or domain account) instead of a SQL Server login. Off by default.',
+      },
+    },
+    {
+      nombres: ['-db'],
+      descripcion: { es: 'Instancia de base de datos de MSSQL (por defecto, ninguna).', en: 'MSSQL database instance (default None).' },
+      valor: { nombre: { es: 'instancia', en: 'instance' }, descripcion: { es: 'Nombre de la instancia.', en: 'Instance name.' } },
+    },
+    {
+      nombres: ['-port'],
+      descripcion: { es: 'Puerto de MSSQL del objetivo (por defecto, 1433).', en: 'Target MSSQL port (default 1433).' },
+      valor: { nombre: { es: 'puerto', en: 'port' }, descripcion: { es: 'Número de puerto.', en: 'Port number.' } },
+    },
+    {
+      nombres: ['-hashes'],
+      descripcion: { es: 'Hashes NTLM para autenticarse sin la contraseña, con el formato LMHASH:NTHASH.', en: 'NTLM hashes, format is LMHASH:NTHASH.' },
+      valor: { nombre: { es: 'hashes', en: 'hashes' }, descripcion: { es: 'LMHASH:NTHASH.', en: 'LMHASH:NTHASH.' } },
+    },
+  ],
+};
+
+// ============================================================
 // zip2john (John the Ripper jumbo) — https://github.com/openwall/john/blob/bleeding-jumbo/src/zip2john.c
 // ============================================================
 const zip2john: Herramienta = {
@@ -2817,6 +2863,7 @@ export const HERRAMIENTAS: Herramienta[] = [
   ssh,
   responder,
   evilWinrm,
+  impacketMssqlclient,
   sudo,
   find,
   grep,
